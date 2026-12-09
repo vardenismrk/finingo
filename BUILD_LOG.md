@@ -1,54 +1,59 @@
 # FinLife (repo: finingo): build log
 
-Team:
-App link: https://vardenismrk.github.io/finingo/
-GitHub repository: https://github.com/vardenismrk/finingo
-Challenge: F4 · Money basics nobody taught us
+- **Challenge:** F4 · Money basics nobody taught us
+- **App link:** https://vardenismrk.github.io/finingo/?v=4
+- **GitHub repository:** https://github.com/vardenismrk/finingo
+- **Team:** (first names)
 
 ## First prompt (copied exactly)
-(paste your first prompt to Claude here)
+We pasted the full hackathon brief (challenges F1–F4, rules and course pages), followed by:
+
+> pick the easies to make, write me all the concepts then i will choose, it has to be original and standing out.
+
+We then chose F4 and asked: *"what do you think about this, but with duolingo style app?"*
 
 ## Three biggest changes we asked the AI for
-1. A Duolingo-style learning path, but built around life moments (first payslip, first flat, "pay later") instead of topics, with Lithuanian 2026 tax rules.
-2. Putting the course theory inside the app: a personal Value Proposition Canvas with a fit score, a Lab with hypotheses and Keep/Change/Kill decisions, Rogers' attributes and adopter categories, and a "Who pays" segment switch that changes the app.
-3. A "Theory lens" button that labels every part of the screen with the course model behind it.
-4. Remaking the app as a life simulator: start at 18, make real financial decisions every year, see all the stats (money, age, debt, net worth, health, happiness), die and start over, with a different life each time.
-5. Version 3 ("FinLife"), after testing:
-   - A yearly lesson and ABCD quiz (right answers unlock better options, wrong answers lock the best one).
-   - 300+ situations, with consequences that come years later.
-   - More scams, more broken phones and laptops, gambling from 20, and lucky moments with get-rich-quick traps.
+1. **From lessons to a life simulator.** Version 1 was a Duolingo-style lesson path. We asked for a game where you build a life from age 18 with real financial decisions, see every stat (money, debt, net worth, health, age), die, and start over. Each life is different.
+2. **Learning built into every year.** We asked for these, so the app teaches and doesn't only entertain:
+   - A lesson and an ABCD quiz every year. A right answer unlocks better options; a wrong one locks the best option.
+   - Consequences that come years later.
+   - 300+ situations: scams, broken phones, gambling from age 20, lucky moments and get-rich-quick traps.
    - Stocks, crypto and meme coins with rug pulls.
-   - A character who grows up, with a wardrobe where brands add luck.
+   - A character who grows up, with a wardrobe where luck is shown as a %.
    - Health and discipline, and 5× streak rewards.
-   - Choosing your own name and gender, and removing the start quiz.
-6. Contracts and requirements (v3.1):
-   - Contracts with 1–5 hidden mistakes to find before signing, with consequences and links back to lessons.
+3. **The key basics made hands-on.** We asked for:
+   - Contracts (job, rent, loan, gym, mortgage) with 1–5 hidden mistakes to find before signing, each linked back to its lesson.
    - Named universities and employers whose entry requirements depend on earlier decisions.
    - More focus on the first job and the first flat.
-   - Luck shown as a % chance (1% base, 5% max).
-   - A yearly 💡 nudge so players discover every feature.
+   - A yearly nudge so every feature gets discovered.
 
 ## What the AI got wrong, and how we fixed it
-- It could not create the GitHub repository itself (no permission), so we created `finingo` on github.com and the AI pushed to it.
-- The Rogers table first coloured high complexity green (good) instead of red; fixed.
-- The Lab first showed too many Rogers warnings, so we tightened the rule so only real problems are flagged.
-- In the first life-simulator version, living with parents cost almost nothing, so players got unrealistically rich; we added lifestyle spending that grows with income.
-- A player with no income could pile up endless 25% debt (−€15 million!); we added simplified social assistance and personal bankruptcy.
-- Totals on the death screen mixed old and new euros; they are now shown in today's euros.
-- In v3 the first characters died too young (in their 30s–40s) because health dropped too fast; we slowed health loss and added recovery when young.
-- Some monthly habits (restaurants, game skins) first had a cost of €0, so the "bad" choice cost nothing; fixed.
-- Luck was first an abstract number (a €8,500 watch gave "+8 luck"), which testers found confusing. It is now a % chance with a 5% cap.
-- Automated play found a crash when a job's field (arts, teaching) had no employer list; fixed.
-- (add your own findings from testing here)
+- **Repository:** it could not create the GitHub repository (no permission). We created `finingo` ourselves and the AI pushed to it.
+- **Too easy to get rich:** living with parents cost almost nothing, so every player got rich. We added lifestyle spending that grows with income.
+- **Endless debt:** a player with no income could pile up 25% debt without limit (−€15 million). We added simplified social assistance and personal bankruptcy.
+- **Mixed euros:** death-screen totals mixed old and new euros. They are now shown in today's euros.
+- **Rogers table colours:** the table first coloured high complexity green instead of red. Fixed.
+- **Early deaths:** characters died in their 30s–40s because health fell too fast. We slowed it and added recovery when young.
+- **Free bad choices:** some monthly habits (restaurants, game skins) cost €0, so the bad choice had no cost. Fixed.
+- **Confusing luck:** luck was an abstract number (a watch gave "+8 luck"). It is now a % chance with a 5% cap.
+- **Crash:** automated play found a crash when a job's field (arts, teaching) had no employer list. Fixed.
+- **Old version after updates:** testers kept seeing the old version because of browser caching. We added `?v=4` to the link.
 
-## Course theory behind our solution: where the user sees it
-- Value Proposition Canvas: the "My canvas" tab learns your pains and gains from your decisions and quiz answers (fit score, value map, pain relievers); each situation is labelled with the pain it relieves; the death screen lists your pains ("what to do better next life").
-- Customer segments: the "Who pays" tab; switching it changes how every new life starts.
-- Rogers: adopter category nudges, the adoption curve and 5-attribute table in the Lab, trialability (each life is a safe trial), observability (share your life story).
-- Rapid prototyping and testing: the Lab tab (hypotheses, live test results, decisions, version history).
+## The course model inside our app, and where the user sees it
+Press **🔍 Theory** in the top bar: every part of the screen gets a label naming the model behind it.
+
+| Course model | Where the user sees it |
+|---|---|
+| **Value Proposition Canvas** (jobs, pains, gains) | The **My canvas** tab is built from the player's own decisions: pains = topics with costly choices, gains = topics with smart moves. It also shows the job to be done, the value map (FinLife's pain relievers and gain creators) and a fit score. Every situation and contract carries a "Pain reliever" label, and the death screen lists "what to do better next life". |
+| **Customer segments** (who pays) | The **Who pays** tab: student (the user doesn't pay), university, and employer (the payer is not the user). Each has its own jobs, pains, gains, price and channel. Switching changes the next life: a dorm start, or a job offer from an employer. |
+| **Rapid prototyping and testing with real users** | The **Lab** tab: a main hypothesis plus one per topic, a ≥70% success rule, Keep / Change / Kill decisions, recording classmate tests, CSV export, a backlog and the version history (v1 → v3.1). Every death screen asks the player for feedback. |
+| **Rogers, diffusion of innovations** (what makes a habit get adopted) | **Lab:** a 5-attribute table per topic (advantage, compatibility, complexity, trialability, observability) with warnings, and the adoption curve showing where FinLife is. **In the game:** trialability (each life is a free trial), observability (share your life story), low complexity (one decision at a time, yearly nudges) and relative advantage (your own numbers). |
 
 ## AI-use declaration
-- Tools: Claude Code (Anthropic) wrote the code; GitHub Pages hosts it.
-- What for: writing the HTML, CSS and JavaScript; drafting the lesson texts, README and this log.
-- What we checked: the tax maths against the 2026 rules (Sodra 19.5%, NPD 747 − 0.49 × (gross − 1,153), GPM 20%); many full lives played through on a phone-sized screen; no keys or passwords in the repository.
-- What we changed: (fill in)
+- **Tools:** Claude Code (Anthropic) wrote the code. GitHub Pages hosts it.
+- **What for:** writing the HTML, CSS and JavaScript, and drafting the scenarios, lessons, contracts, README and this log.
+- **What we checked:**
+  - the tax maths against the Lithuanian 2026 rules (Sodra 12.52% + PSD 6.98%, NPD 747 − 0.49 × (gross − 1,153), GPM 20%);
+  - full lives played automatically, with every button clicked, on phone and desktop sizes, with no errors;
+  - no keys or passwords in the repository.
+- **What we changed:** (fill in your own edits and test findings)
