@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Finingo · money basics for your first job and first flat</title>
-<meta name="description" content="Finingo: 2-minute life-moment lessons on payslips, rent, buy-now-pay-later, inflation, credit and investing. Built for young people in Lithuania.">
+<title>Finingo · live a life, learn the money basics</title>
+<meta name="description" content="Finingo: a money life simulator. Start at 18 in Lithuania, make real financial decisions about jobs, rent, pay later, credit, inflation and investing, and see where your life ends up.">
 <meta name="theme-color" content="#5B3DF5">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23FFB800'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%235B3DF5'>€</text></svg>">
 <style>
@@ -26,21 +26,16 @@ h1{font-size:28px}h2{font-size:22px}h3{font-size:17px}
 p{margin:0 0 10px}
 small,.muted{color:var(--muted)}
 a{color:var(--violet)}
-
-/* header */
-.top{position:sticky;top:0;z-index:20;background:rgba(255,248,240,.94);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,248,240,.95);backdrop-filter:blur(8px);display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;color:var(--violet);letter-spacing:-.5px;flex:1}
 .pill{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:14px;padding:5px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
 .lensbtn{border:2px solid var(--violet);background:var(--card);color:var(--violet);font-weight:800;font-size:13px;padding:5px 10px;border-radius:99px}
 body.lens .lensbtn{background:var(--violet);color:#fff}
-
-/* bottom nav */
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs .in{display:flex;max-width:520px;width:100%}
 nav.tabs button{flex:1;background:none;border:0;padding:8px 2px 10px;font-size:12px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
 nav.tabs button .ic{font-size:22px;line-height:1}
 nav.tabs button.on{color:var(--violet)}
-
 .wrap{padding:16px}
 .card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 2px 0 var(--line),0 6px 20px rgba(30,27,58,.05);border:1px solid var(--line)}
 .card.violet{background:var(--violet);color:#fff;border:0}
@@ -49,7 +44,6 @@ nav.tabs button.on{color:var(--violet)}
 .card.mint{background:var(--mint2);border-color:#A8EBD4}
 .card.coral{background:var(--coral2);border-color:#FFB3B5}
 .card.sky{background:var(--sky2);border-color:#A9CCF2}
-
 .btn{display:block;width:100%;border:0;border-radius:16px;padding:15px 18px;font-weight:900;font-size:17px;background:var(--violet);color:#fff;box-shadow:0 4px 0 #3B22C9;transition:transform .05s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3B22C9}
 .btn:disabled{background:#CFCBE0;box-shadow:0 4px 0 #B3AECB;cursor:not-allowed}
@@ -61,14 +55,12 @@ nav.tabs button.on{color:var(--violet)}
 .row{display:flex;gap:10px;align-items:center}
 .row.wrapr{flex-wrap:wrap}
 .grow{flex:1}
-
 .opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.opt:disabled{opacity:.45;cursor:not-allowed}
 .opt.sel{border-color:var(--violet);background:var(--violet2);box-shadow:0 3px 0 #C9BEFF}
 .opt.good{border-color:var(--mint);background:var(--mint2);box-shadow:0 3px 0 #A8EBD4}
 .opt.bad{border-color:var(--coral);background:var(--coral2);box-shadow:0 3px 0 #FFB3B5}
-.opt .sub{display:block;font-weight:500;font-size:14px;color:var(--muted)}
-
-/* theory lens tags */
+.opt .sub{display:block;font-weight:500;font-size:13px;color:var(--muted)}
 .tt{display:none;font-size:11px;font-weight:800;letter-spacing:.2px;padding:3px 8px;border-radius:99px;margin:2px 4px 6px 0;vertical-align:middle;white-space:nowrap;border:1px dashed currentColor;cursor:help}
 body.lens .tt{display:inline-block}
 .tt.vpc{color:#6A3DE8;background:#F1ECFF}
@@ -77,74 +69,46 @@ body.lens .tt{display:inline-block}
 .tt.lab{color:#087F5B;background:#E0F7EF}
 .lenslegend{display:none}
 body.lens .lenslegend{display:block}
-
-/* path */
-.path{position:relative;padding:8px 0 20px}
-.node{display:flex;align-items:center;gap:14px;margin:0 0 18px;background:none;border:0;width:100%;text-align:left;padding:0}
-.node:nth-child(4n+2){padding-left:36px}
-.node:nth-child(4n+3){padding-left:64px}
-.node:nth-child(4n+4){padding-left:36px}
-.bubble{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:var(--violet);box-shadow:0 6px 0 #3B22C9;position:relative}
-.bubble.done{background:var(--gold);box-shadow:0 6px 0 #D99A00}
-.bubble.rec::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--violet);opacity:.35;animation:pulse 1.8s infinite}
-@keyframes pulse{0%{transform:scale(.92);opacity:.5}100%{transform:scale(1.12);opacity:0}}
-.nodeinfo b{display:block;font-size:16px}
-.nodeinfo small{display:block}
-.chip{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--gold2);color:#8A5A00;margin-top:3px}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--gold2);color:#8A5A00;margin:2px 2px 0 0}
 .chip.v{background:var(--violet2);color:var(--violet)}
 .chip.m{background:var(--mint2);color:#087F5B}
-
-/* lesson */
-.lesson{min-height:100vh;display:flex;flex-direction:column;padding:14px 16px 24px;max-width:520px;margin:0 auto}
-.lhead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.x{background:none;border:0;font-size:26px;color:var(--muted);padding:0 4px}
-.bar{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--mint);border-radius:99px;transition:width .3s}
-.lbody{flex:1}
-.moment{font-size:13px;font-weight:900;color:var(--violet);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
-.big{font-size:22px;font-weight:900;line-height:1.25;margin-bottom:14px}
-.feedback{position:sticky;bottom:0;margin:16px -16px -24px;padding:16px 16px 22px;border-radius:22px 22px 0 0}
-.feedback.good{background:var(--mint2)}
-.feedback.bad{background:var(--coral2)}
-.feedback h3{margin-bottom:4px}
-.feedback.good h3{color:#087F5B}
-.feedback.bad h3{color:#C92A2A}
-
-.slider{width:100%;accent-color:var(--violet);height:34px}
-.guess{font-size:40px;font-weight:900;text-align:center;color:var(--violet);margin:10px 0}
-
-.payslip{background:#fff;border:2px dashed #CFC8E8;border-radius:14px;padding:8px 12px;font-variant-numeric:tabular-nums}
-.pl{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
-.pl:last-child{border-bottom:0}
-.pl .v{font-weight:900;white-space:nowrap}
-.pl .note{display:none;font-size:13px;color:var(--muted);font-weight:500;margin-top:3px}
-.pl.open .note{display:block}
-.pl.hid .v{filter:blur(6px)}
-.pl.total{font-size:18px}
-.neg{color:var(--coral)}
-.pos{color:#087F5B}
-
-.clause{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px;font-size:15px}
-.clause.mark{border-color:var(--coral);background:var(--coral2)}
-.clause.ok-r{border-color:var(--mint);background:var(--mint2)}
-.clause.miss{border-color:var(--orange);background:var(--orange2)}
-.clause .why{display:block;font-size:13px;color:var(--muted);margin-top:4px}
-
-.stat{font-size:30px;font-weight:900}
-.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.chip.c{background:var(--coral2);color:#C92A2A}
+.stat{font-size:28px;font-weight:900}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 .kv:last-child{border-bottom:0}
-.hbar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}
+.hbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0}
 .hbar i{display:block;height:100%;border-radius:99px}
-
-/* canvas */
-.vpc{display:grid;grid-template-columns:1fr;gap:12px}
-.vpcbox{border-radius:18px;padding:14px;border:2px solid var(--line);background:#fff}
-.vpcbox.circle{border-radius:28px;border-color:#C9BEFF}
-.vpcbox.square{border-radius:8px;border-color:#FFD566}
-.vpcbox h4{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
-.vpcbox ul{margin:0;padding-left:0;list-style:none}
-.vpcbox li{padding:5px 0;font-size:15px;display:flex;gap:8px;align-items:flex-start}
-
+.neg{color:#E03131}.pos{color:#087F5B}
+.field{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:99;font-size:14px;max-width:90%}
+.center{text-align:center}
+.mascot{display:block;margin:0 auto 10px}
+.fact{font-size:14px;border-left:4px solid var(--gold);padding:6px 10px;background:var(--gold2);border-radius:6px;margin:10px 0}
+.steps{display:flex;gap:6px;justify-content:center;margin:6px 0 14px}
+.steps i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.steps i.on{background:var(--violet);width:22px;border-radius:99px}
+/* life sim */
+.who{display:flex;gap:12px;align-items:center}
+.avatar{width:60px;height:60px;border-radius:50%;background:var(--violet2);display:grid;place-items:center;font-size:34px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.box{background:var(--bg);border-radius:12px;padding:8px 10px}
+.box small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.box b{font-size:16px;font-variant-numeric:tabular-nums}
+.meter{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800}
+.meter .hbar{flex:1;margin:0}
+.ageup{position:sticky;bottom:76px;z-index:10;margin-top:6px}
+.ageup .btn{font-size:20px;padding:17px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.acts button{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 2px;font-weight:800;font-size:12px;box-shadow:0 3px 0 var(--line)}
+.acts button .ic{display:block;font-size:24px}
+.feed .yr{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.feed .yr b.age{flex:none;width:44px;color:var(--violet)}
+.overlay{position:fixed;inset:0;background:rgba(30,27,58,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px 28px;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px)}to{transform:none}}
+.evhead{font-size:13px;font-weight:900;color:var(--violet);text-transform:uppercase;letter-spacing:.6px}
+.big{font-size:21px;font-weight:900;line-height:1.25;margin:4px 0 10px}
+.lesson{border-radius:14px;padding:12px;background:var(--gold2);border:1px solid #FFE08A;margin:10px 0;font-size:14px}
 table.rog{width:100%;border-collapse:collapse;font-size:13px}
 table.rog th,table.rog td{padding:6px 3px;text-align:center;border-bottom:1px solid var(--line)}
 table.rog th:first-child,table.rog td:first-child{text-align:left}
@@ -152,26 +116,29 @@ table.rog th:first-child,table.rog td:first-child{text-align:left}
 .d5,.d4{background:var(--mint2);color:#087F5B}
 .d3{background:var(--gold2);color:#8A5A00}
 .d2,.d1{background:var(--coral2);color:#C92A2A}
-
+.vpc{display:grid;grid-template-columns:1fr;gap:12px}
+.vpcbox{border-radius:18px;padding:14px;border:2px solid var(--line);background:#fff}
+.vpcbox.circle{border-radius:28px;border-color:#C9BEFF}
+.vpcbox.square{border-radius:8px;border-color:#FFD566}
+.vpcbox h4{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.vpcbox ul{margin:0;padding-left:0;list-style:none}
+.vpcbox li{padding:5px 0;font-size:15px;display:flex;gap:8px;align-items:flex-start}
 .seg{display:flex;gap:8px;margin-bottom:14px}
 .seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;font-weight:800;font-size:14px}
 .seg button.on{border-color:var(--sky);background:var(--sky2);color:var(--sky)}
-
-.field{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px}
-.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:99;font-size:14px;max-width:90%}
-.center{text-align:center}
-.mascot{display:block;margin:0 auto 10px}
-.confetti{font-size:54px;text-align:center;margin:10px 0}
-.fact{font-size:14px;border-left:4px solid var(--gold);padding:6px 10px;background:var(--gold2);border-radius:6px;margin:10px 0}
-.steps{display:flex;gap:6px;justify-content:center;margin:6px 0 14px}
-.steps i{width:8px;height:8px;border-radius:50%;background:var(--line)}
-.steps i.on{background:var(--violet);width:22px;border-radius:99px}
+.amt{display:flex;gap:6px;margin-bottom:10px}
+.amt button{flex:1;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;font-weight:800;font-size:13px}
+.amt button.on{border-color:var(--violet);background:var(--violet2);color:var(--violet)}
+.acct{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.acct .row .btn{margin:0}
+.tomb{font-size:64px;text-align:center;margin:6px 0}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="modal"></div>
 <nav class="tabs" id="tabs" style="display:none"><div class="in">
-  <button data-v="path"><span class="ic">🗺️</span>Path</button>
+  <button data-v="life"><span class="ic">🧬</span>My life</button>
   <button data-v="canvas"><span class="ic">🧩</span>My canvas</button>
   <button data-v="lab"><span class="ic">🧪</span>Lab</button>
   <button data-v="segments"><span class="ic">🏷️</span>Who pays</button>
@@ -179,67 +146,84 @@ table.rog th:first-child,table.rog td:first-child{text-align:left}
 
 <script>
 /* =========================================================
-   Finingo · MNG304 hackathon · F4 Money basics nobody taught us
-   All people, companies and numbers in scenarios are invented
-   examples. Tax maths: Lithuania 2026, simplified.
+   Finingo · a money life simulator
+   MNG304 hackathon · F4 Money basics nobody taught us
+   All characters, companies and events are invented examples.
+   Tax maths: Lithuania 2026 rules, simplified.
    ========================================================= */
 
-const KEY = 'finingo-v1';
+const KEY = 'finingo-v2';
 const DEF = {onboarded:false, job:null, pains:[], gains:[], adopter:null, segment:'student',
-  xp:0, streak:0, lastDay:null, done:{}, feedback:[], payday:null, lens:false};
+  lens:false, life:null, past:[], faced:{}, feedback:[]};
 let S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const eur = (n, d=2) => '€' + Number(n).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
-const today = () => new Date().toISOString().slice(0,10);
+const eur = (n, d=0) => (n < 0 ? '−' : '') + '€' + Math.abs(Number(n)).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const chance = p => Math.random() < p;
+const clamp = (v, a=0, b=100) => Math.max(a, Math.min(b, v));
+function gauss(m, sd){ let u = 0, v = 0; while(!u) u = Math.random(); while(!v) v = Math.random(); return m + sd * Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v); }
 
-/* Theory lens tag: model = vpc | rog | seg | lab */
 const T = (model, text, why='') => `<span class="tt ${model}" title="${esc(why)}">${({vpc:'VPC',rog:'Rogers',seg:'Segments',lab:'Prototyping'})[model]} · ${esc(text)}</span>`;
-
-const mascot = (size=90, mood='happy') => `<svg class="mascot" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
+const mascot = (size=90) => `<svg class="mascot" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
   <circle cx="50" cy="54" r="40" fill="#D99A00"/><circle cx="50" cy="50" r="40" fill="#FFB800"/>
   <circle cx="50" cy="50" r="31" fill="none" stroke="#FFD566" stroke-width="4"/>
   <circle cx="38" cy="44" r="6" fill="#1E1B3A"/><circle cx="62" cy="44" r="6" fill="#1E1B3A"/>
   <circle cx="40" cy="42" r="2" fill="#fff"/><circle cx="64" cy="42" r="2" fill="#fff"/>
-  ${mood==='happy' ? '<path d="M36 60 Q50 72 64 60" stroke="#1E1B3A" stroke-width="5" fill="none" stroke-linecap="round"/>'
-                   : '<path d="M38 66 Q50 58 62 66" stroke="#1E1B3A" stroke-width="5" fill="none" stroke-linecap="round"/>'}
+  <path d="M36 60 Q50 72 64 60" stroke="#1E1B3A" stroke-width="5" fill="none" stroke-linecap="round"/>
   <path d="M46 10 L50 2 L54 10" fill="#5B3DF5"/></svg>`;
+function toast(msg){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
 
 /* ---------- Lithuania 2026 payslip maths (simplified) ----------
-   Employee: Sodra 12.52% + health (PSD) 6.98% = 19.5%.
-   NPD (tax-free amount): €747 if gross ≤ MMA €1,153; else 747 − 0.49 × (gross − 1153), not below 0.
-   GPM (income tax) 20% of (gross − NPD). Assumes no 2nd-pillar pension, no extra reliefs. */
+   Employee: Sodra 12.52% + health insurance (PSD) 6.98% = 19.5%.
+   NPD (tax-free amount): €747 if gross ≤ minimum wage €1,153; else 747 − 0.49 × (gross − 1153), not below 0.
+   GPM income tax 20% of (gross − NPD). Employer adds ~1.77%. */
 const MMA = 1153;
 function payslip(g){
   g = Math.max(0, +g || 0);
-  const npd = g <= MMA ? 747 : Math.max(0, 747 - 0.49 * (g - MMA));
-  const sodra = g * 0.1252, psd = g * 0.0698;
-  const gpm = 0.20 * Math.max(0, g - Math.min(npd, g));
-  return {g, npd:Math.min(npd,g), sodra, psd, gpm, net: g - sodra - psd - gpm, employer: g * 0.0177};
+  const npd = Math.min(g, g <= MMA ? 747 : Math.max(0, 747 - 0.49 * (g - MMA)));
+  const sodra = g * 0.1252, psd = g * 0.0698, gpm = 0.20 * (g - npd);
+  return {g, npd, sodra, psd, gpm, net: g - sodra - psd - gpm};
+}
+/* in later years wages and prices grow; keep the tax rules in "2026 euros" */
+function payslipL(L, gross){ const k = L.price, p = payslip(gross / k); for (const x in p) p[x] *= k; return p; }
+function payslipHTML(L, gross, pillar){
+  const p = payslipL(L, gross);
+  const pen = pillar ? gross * 0.03 : 0;
+  return `<div class="card" style="margin:8px 0">${T('vpc','Pain reliever: payslip','Shows every line of the payslip: relieves "I don\'t understand my payslip".')}
+    <div class="kv"><span>Gross salary</span><b>${eur(p.g)}</b></div>
+    <div class="kv"><span>Sodra social insurance 12.52%</span><b class="neg">−${eur(p.sodra)}</b></div>
+    <div class="kv"><span>Health insurance (PSD) 6.98%</span><b class="neg">−${eur(p.psd)}</b></div>
+    <div class="kv"><span>Tax-free amount (NPD)</span><b>${eur(p.npd)}</b></div>
+    <div class="kv"><span>Income tax (GPM) 20% of ${eur(p.g - p.npd)}</span><b class="neg">−${eur(p.gpm)}</b></div>
+    ${pillar ? `<div class="kv"><span>2nd-pillar pension 3%</span><b class="neg">−${eur(pen)}</b></div>` : ''}
+    <div class="kv"><span><b>Net to your account</b></span><b class="pos" style="font-size:18px">${eur(p.net - pen)}</b></div>
+    <small class="muted">You keep ${Math.round((p.net - pen) / p.g * 100)}% of your gross. Lithuania 2026 rules, simplified.</small></div>`;
 }
 
-/* ---------- Value Proposition Canvas: customer profile options ---------- */
+/* ---------- Value Proposition Canvas ---------- */
 const JOBS = {
   job_firstjob:{t:'Start my first job', e:'💼'},
   job_flat:{t:'Rent my first flat', e:'🏠'},
   job_invest:{t:'Start saving or investing', e:'📈'},
 };
 const PAINS = {
-  p_payslip:{t:"I don't understand my payslip and taxes"},
-  p_rent:{t:'I\'m scared of signing a bad rental contract'},
-  p_bnpl:{t:'"Pay later" and small debts pile up'},
-  p_inflation:{t:'My savings lose value and I don\'t know why'},
-  p_credit:{t:'Credit cards and quick loans confuse me'},
-  p_tiktok:{t:'I pick investments from TikTok tips'},
-  p_emergency:{t:'I have no money saved for emergencies'},
-  p_flatmates:{t:'Splitting bills with flatmates is chaos'},
+  p_payslip:{t:"I don't understand my payslip and taxes", topic:'payslip'},
+  p_rent:{t:"I'm scared of signing a bad rental contract", topic:'rent'},
+  p_bnpl:{t:'"Pay later" and small debts pile up', topic:'bnpl'},
+  p_inflation:{t:"My savings lose value and I don't know why", topic:'inflation'},
+  p_credit:{t:'Credit cards and quick loans confuse me', topic:'credit'},
+  p_tiktok:{t:'I pick investments from TikTok tips', topic:'invest'},
+  p_emergency:{t:'I have no money saved for emergencies', topic:'emergency'},
+  p_flatmates:{t:'Splitting bills with flatmates is chaos', topic:null},
 };
 const GAINS = {
-  g_net:{t:'Know my real take-home pay'},
-  g_deposit:{t:'Rent a flat with no nasty surprises'},
-  g_debtfree:{t:'Stay debt-free'},
-  g_grow:{t:'Make my savings grow'},
+  g_net:{t:'Know my real take-home pay', topics:['payslip']},
+  g_deposit:{t:'Rent a flat with no nasty surprises', topics:['rent']},
+  g_debtfree:{t:'Stay debt-free', topics:['bnpl','credit']},
+  g_grow:{t:'Make my savings grow', topics:['invest','inflation']},
 };
 const ADOPTERS = {
   innovator:{t:'Innovator', q:'I try it on day one', pct:2.5},
@@ -248,239 +232,417 @@ const ADOPTERS = {
   latemaj:{t:'Late majority', q:'I join when almost everyone has it', pct:34},
   laggard:{t:'Laggard', q:'Only if I really have to', pct:16},
 };
+/* Topics = the money basics. Rogers ratings: our team's 1–5 rating (complexity: higher = worse) */
+const TOPICS = {
+  payslip:{e:'💼', t:'Payslip and taxes', rogers:{adv:5, comp:5, cplx:2, trial:5, obs:3}},
+  rent:{e:'🏠', t:'Rent and housing', rogers:{adv:4, comp:4, cplx:2, trial:5, obs:4}},
+  bnpl:{e:'🛒', t:'Buy now, pay later', rogers:{adv:4, comp:5, cplx:1, trial:5, obs:5}},
+  inflation:{e:'📉', t:'Inflation and savings', rogers:{adv:3, comp:3, cplx:3, trial:5, obs:3}},
+  credit:{e:'💳', t:'Credit and loans', rogers:{adv:4, comp:3, cplx:4, trial:5, obs:2}},
+  invest:{e:'📈', t:'Investing and pensions', rogers:{adv:4, comp:3, cplx:3, trial:5, obs:4}},
+  emergency:{e:'🧯', t:'Emergencies and scams', rogers:{adv:5, comp:4, cplx:2, trial:5, obs:3}},
+};
+const isMyTopic = t => S.pains.some(p => PAINS[p].topic === t);
 
-/* ---------- Customer segments ---------- */
 const SEGMENTS = {
-  student:{e:'🎒', t:'Student', user:'Student or young worker (18–26)', payer:'Nobody: free for the user',
+  student:{e:'🎒', t:'Student', user:'Student or young worker (18–26)', payer:'Nobody: free for the player',
     price:'€0, paid for by universities and employers (B2B2C)',
-    jobs:['Survive the first salary and the first flat'], pains:['Courses are boring','Learns from mistakes and TikTok'], gains:['Feel in control of money','Show friends what I learned'],
-    channel:'App store, TikTok creators, friends sharing result cards',
-    change:'The path follows your own pains and next step.'},
+    jobs:['Survive the first salary and the first flat'], pains:['Courses are boring','Learns from mistakes and TikTok'], gains:['Feel in control of money','Show friends how my life turned out'],
+    channel:'TikTok creators, friends sharing their life stories',
+    change:'A normal life: you decide whether to study or work at 18.'},
   university:{e:'🎓', t:'University', user:'First-year students', payer:'University student services',
     price:'Hypothesis: €2 per first-year student per year',
     jobs:['Prepare first-years for independent life','Support student wellbeing'], pains:['Money stress hurts studies and causes drop-outs','Workshops get low attendance'], gains:['Measurable wellbeing results','A modern orientation week'],
     channel:'Orientation week, student union, dorm offices',
-    change:'The path starts with "First flat" (dorms and rentals) and a faculty challenge.'},
+    change:'Every new life starts as a first-year student in a dorm, with an orientation-pack banner.'},
   employer:{e:'🏢', t:'Employer', user:'New young hires', payer:'HR / onboarding budget',
     price:'Hypothesis: €3 per new hire, one-off',
     jobs:['Onboard young hires fast','Retain junior talent'], pains:['HR answers the same payslip questions again and again','Money-stressed juniors are less productive'], gains:['Fewer payroll questions','An employer brand that cares'],
     channel:'HR onboarding emails, the first-day welcome pack',
-    change:'The path starts with "First payslip", branded as the company\'s onboarding pack.'},
+    change:'Every new life starts with a job offer and a payslip from the employer (UAB Pavyzdys, an invented company).'},
 };
 
-/* ---------- Lessons (life moments) ----------
-   rogers: our team's rating 1–5 of each lesson on Rogers' five attributes
-   (complexity: higher = MORE complex = worse) */
-const L = [
-{ id:'payslip', e:'💼', title:'Your first payslip', moment:'Payday is tomorrow', job:'job_firstjob', pain:'p_payslip', gain:'g_net',
-  rogers:{adv:5, comp:5, cplx:2, trial:5, obs:3},
-  hyp:'If students see their payslip line by line, at least 70% will say it was useful.',
-  share:'I just learned why my €1,500 salary is only ~€1,023 in my bank account. 2 minutes on Finingo:',
-  steps:[
-    {type:'story', moment:'First job · Vilnius', big:'You signed your first contract: €1,500 a month "gross".',
-     html:`<div class="card gold"><b>Gross</b> = the salary in your contract, before taxes.<br><b>Net</b> = what actually lands in your bank account.</div><p class="muted">Payday is tomorrow. How much will you actually get?</p>`},
-    {type:'slider', big:'Guess: how much lands in your account?', min:800, max:1500, step:10, start:1300, answer:1022.89, tol:60,
-     explain:'≈ €1,023. About a third of your gross salary goes to social insurance and income tax.'},
-    {type:'payslip', big:'Tap each line of your payslip to see where the money goes.', gross:1500},
-    {type:'choice', big:'Why does a lower salary get a bigger tax-free amount (NPD)?',
-     opts:['So taxes are fairer for people who earn less','Because students don\'t pay income tax','It\'s a bonus your employer chooses to give'], a:0,
-     explain:'NPD is set by law: at the minimum wage (€1,153 in 2026) €747 is tax-free, and it shrinks as your salary grows.'},
-    {type:'choice', big:'Your friend earns €2,000 gross. Do they keep the same share as you?',
-     opts:['Yes, taxes are always a fixed %','No, they keep a smaller share because their NPD is smaller'], a:1,
-     explain:'€2,000 gross → €1,276 net (64%). Your €1,500 → €1,023 net (68%).'},
-    {type:'calc', big:'Now try your own salary.'},
+/* ---------- Characters ---------- */
+const NAMES = [['Lukas','👦'],['Matas','👦'],['Jonas','👦'],['Dovydas','👦'],['Nojus','👦'],['Herkus','👦'],
+  ['Gabija','👧'],['Emilija','👧'],['Austėja','👧'],['Ugnė','👧'],['Kamilė','👧'],['Smiltė','👧']];
+const CITIES = {Vilnius:600, Kaunas:480, 'Klaipėda':450, 'Šiauliai':340, 'Panevėžys':350};
+const FAMILIES = {
+  tight:{t:'Your family is always short of money', cash:150, e:'🪙'},
+  normal:{t:'Your family gets by', cash:900, e:'💶'},
+  comfy:{t:'Your family is comfortable', cash:3500, e:'💰'},
+};
+function newCharacter(){
+  const [name, emoji] = pick(NAMES);
+  const city = pick(Object.keys(CITIES));
+  const fam = pick(['tight','tight','normal','normal','normal','comfy']);
+  return {name: name + ' ' + pick('ABDGJKLMPRSTVŽ'.split('')) + '.', emoji, city, fam};
+}
+function newLife(c){
+  return {name:c.name, emoji:c.emoji, city:c.city, fam:c.fam, age:18, alive:true, cause:'',
+    cash:FAMILIES[c.fam].cash, savings:0, invest:0, crypto:0, hype:0, pension:0, home:0,
+    debts:[], job:null, degree:false, student:false, housing:'parents', rent:0, rentTrap:false,
+    kids:0, car:false, card:false, pillar:false, lotto:false, gym:false, retired:false, pensionM:0,
+    unemployed:0, benefit:0, happy:70, health:92, iq:15, price:1, infl:0.03, forceInfl:null, depRate:0.025,
+    hist:[], log:[], decisions:[], seen:{}, taxes:0, intPaid:0, gains:0, raiseYear:-1, courseYear:-1, docYear:-1, pending:null};
+}
+const debtTotal = L => L.debts.reduce((s, d) => s + d.bal, 0);
+const netWorth = L => L.cash + L.savings + L.invest + L.crypto + L.hype + L.pension + L.home - debtTotal(L);
+const say = (L, t) => L.log.push({age:L.age, t});
+
+/* ---------- monthly costs ---------- */
+function lifestyle(L){
+  /* food, phone, transport, clothes, fun: grows with income ("lifestyle creep") */
+  const inc = L.job ? payslipL(L, L.job.gross).net : L.retired ? L.pensionM : 0;
+  return 230 * L.price + 0.22 * inc;
+}
+function monthlyCost(L){
+  let c = lifestyle(L);
+  if (L.housing === 'parents') c += 100 * L.price;
+  if (L.housing === 'dorm') c += 130 * L.price;
+  if (L.housing === 'room') c += L.rent + 70 * L.price;
+  if (L.housing === 'flat') c += L.rent + (130 + (L.rentTrap ? 90 : 0)) * L.price;
+  if (L.housing === 'own') c += 220 * L.price;
+  c += L.kids * 260 * L.price;
+  if (L.car) c += 140 * L.price;
+  if (L.gym) c += 30 * L.price;
+  if (L.lotto) c += 8.7 * L.price;
+  return c;
+}
+function addDebt(L, d){ L.debts.push(Object.assign({rate:0, pay:0, minPct:0}, d)); }
+function annuity(P, r, n){ const i = r / 12; return i ? P * i / (1 - Math.pow(1 + i, -n)) : P / n; }
+
+/* ---------- jobs ---------- */
+const JOBLIST = {
+  part:[['Part-time café barista',720],['Part-time shop assistant',680],['Weekend courier',650]],
+  basic:[['Café barista',1153],['Warehouse worker',1350],['Courier',1400],['Sales assistant',1250],['Call-centre agent',1300],['Hotel receptionist',1220]],
+  degree:[['Junior analyst',1850],['Junior developer',2200],['Marketing assistant',1600],['Accountant',1750],['Teacher',1500],['Nurse',1550]],
+};
+function jobOffers(L){
+  const pool = L.student ? JOBLIST.part : (L.degree ? JOBLIST.degree.concat(JOBLIST.basic.slice(0,2)) : JOBLIST.basic);
+  const senior = L.age >= 30 ? 1 + Math.min(0.6, (L.age - 28) * 0.03) : 1;
+  const out = [], used = new Set();
+  while (out.length < 3 && used.size < pool.length){
+    const j = pick(pool); if (used.has(j[0])) continue; used.add(j[0]);
+    const isDeg = JOBLIST.degree.some(x => x[0] === j[0]);
+    out.push({title:(isDeg && senior > 1.25 ? 'Senior ' + j[0].replace('Junior ','').toLowerCase() : j[0]), gross: Math.round(j[1] * rnd(0.92, 1.1) * (isDeg ? senior : Math.min(senior, 1.15)) * L.price / 10) * 10});
+  }
+  return out;
+}
+
+/* ---------- life events: real financial decisions ----------
+   each choice returns {r: what happened, good: was it a sound money decision} */
+const EVENTS = [
+{ id:'school', topic:'payslip', once:true, w:0, title:'School is over!',
+  text:L => `You are 18 and living with your parents in ${L.city}. ${FAMILIES[L.fam].t}. You have ${eur(L.cash)}. What's next?`,
+  lesson:'A degree means about 4 years with little income, but graduates usually earn more over their working life. Working early means a salary now, but slower growth.',
+  choices:L => [
+    {t:'🎓 Go to university and live in a dorm', sub:'4 years, a small stipend, a part-time job is possible', go:L => { L.student = true; L.housing = 'dorm'; L.iq += 6; return {r:'You moved into a dorm. Lectures start in September.', good:true}; }},
+    {t:'💼 Start working right away', sub:'Earn now, live with your parents', go:L => { L.pending = 'firstjob'; return {r:'You start looking for your first full-time job.', good:true}; }},
+    {t:'✈️ Gap year travelling', sub:'About €1,500 for trips and hostels', go:L => { L.cash -= 1500 * L.price; L.happy += 12; L.pending = 'firstjob'; L.gapYear = true; return {r:'Best year ever. Your bank account disagrees.', good:L.cash >= 0}; }},
   ]},
-{ id:'flat', e:'🏠', title:'Your first flat', moment:'The landlord sent a contract', job:'job_flat', pain:'p_rent', gain:'g_deposit',
-  rogers:{adv:4, comp:4, cplx:2, trial:5, obs:4},
-  hyp:'If students practise spotting red flags in a contract, at least 70% will say it was useful.',
-  share:'I can now spot 4 red flags in a rental contract. Practice on Finingo:',
-  steps:[
-    {type:'story', moment:'First flat · Kaunas', big:'You found a 1-room flat for €450 a month.',
-     html:`<div class="card">💬 <i>"Here's the contract. Sign today, three other people want it!"</i><br><small>— the landlord, on Messenger</small></div><p class="muted">Pressure to sign fast is already a warning sign. Let's read it.</p>`},
-    {type:'flags', big:'Tap every clause that is a red flag 🚩', clauses:[
-      {t:'Rent: €450 a month, paid by bank transfer by the 5th.', bad:false, why:'Clear amount, date and a traceable payment. 👍'},
-      {t:'Deposit: €900, returned only "if the landlord is satisfied".', bad:true, why:'The return conditions and deadline should be clear and written down.'},
-      {t:'Utilities: "to be agreed later".', bad:true, why:'Ask for last winter\'s bills. Heating can be a big monthly cost.'},
-      {t:'Either side can end the contract with 30 days\' written notice.', bad:false, why:'Fair and the same for both sides. 👍'},
-      {t:'The landlord may enter the flat at any time without notice.', bad:true, why:'It is your home: visits should be agreed in advance.'},
-      {t:'Rent is paid in cash, no receipts.', bad:true, why:'With no receipt you have no proof that you paid.'},
-      {t:'A photo list of the furniture and any existing damage is attached.', bad:false, why:'This protects your deposit. 👍'},
-    ]},
-    {type:'choice', big:'Moving day: rent €450 + deposit €900 + utilities about €100. How much do you need ready?',
-     opts:['€450','€1,000','€1,450','€550'], a:2, explain:'€1,450: three times your monthly rent, before you buy a single fork.'},
-    {type:'choice', big:'The landlord says "sign today or lose it". What is the best move?',
-     opts:['Sign: good flats go fast','Pay the deposit in cash to reserve it','Ask for a day to read it and see last winter\'s bills'], a:2,
-     explain:'A fair landlord gives you time. Urgency is a classic pressure tactic.'},
+{ id:'firstjob', topic:'payslip', once:false, w:0, title:'Your first job offer',
+  text:L => { L._offer = L._offer || jobOffers(L)[0]; if (S.segment === 'employer' && L.age === 18 && !L.job) L._offer = {title:'Junior customer specialist at UAB Pavyzdys', gross:Math.round(1450 * L.price)}; return `${esc(L._offer.title)}. The contract says <b>${eur(L._offer.gross)} a month gross</b>.${S.segment==='employer' && L.age === 18 ? ' <span class="chip v">🏢 Employer onboarding pack</span>' : ''}`; },
+  lesson:'Gross is the number in your contract. Net is what reaches your account: in Lithuania about 19.5% goes to Sodra and health insurance, and income tax is 20% of the part above your tax-free amount (NPD).',
+  choices:L => [
+    {t:`✅ Accept ${eur(L._offer.gross)} gross`, go:L => { L.job = {title:L._offer.title, gross:L._offer.gross}; const html = payslipHTML(L, L.job.gross, L.pillar); delete L._offer; return {r:'You got the job! Here is your first payslip:' + html, good:true}; }},
+    {t:'🤝 Ask for 10% more', sub:'Works more often if your Money IQ is high', go:L => { const ok = chance(0.25 + L.iq / 200); const g = Math.round(L._offer.gross * (ok ? 1.1 : 1)); L.job = {title:L._offer.title, gross:g}; const html = payslipHTML(L, g, L.pillar); delete L._offer; return {r:(ok ? `They said yes: ${eur(g)} gross. That's +${eur(g/11*12)} a year, just for asking.` : 'They said no, but you still got the job.') + html, good:true}; }},
+    {t:'❌ Decline and keep looking', go:L => { delete L._offer; L.pending = 'firstjob'; L.happy -= 3; return {r:'You keep looking. No salary this year.', good:false}; }},
   ]},
-{ id:'bnpl', e:'🛒', title:'"Pay later" at checkout', moment:'Buying a new phone', job:'job_firstjob', pain:'p_bnpl', gain:'g_debtfree',
-  rogers:{adv:4, comp:5, cplx:1, trial:5, obs:5},
-  hyp:'If students see the total cost of "pay later", at least 70% will say it was useful.',
-  share:'A €600 phone on "only €58/month" costs €696. Check before you click "pay later":',
-  steps:[
-    {type:'story', moment:'Online checkout', big:'New phone: €600. Then a button appears…',
-     html:`<div class="card violet center"><div style="font-size:14px;opacity:.85">PAY LATER ✨</div><div style="font-size:30px;font-weight:900">only €58 / month</div><div style="font-size:13px;opacity:.85">for 12 months · one click</div></div>`},
-    {type:'slider', big:'Guess the total you would pay.', min:600, max:800, step:2, start:620, answer:696, tol:10,
-     explain:'12 × €58 = €696. That is €96 more than the price.'},
-    {type:'choice', big:'€96 extra on €600 is roughly what yearly interest rate?',
-     opts:['2%','8%','16%','50%'], a:2, explain:'€96 ÷ €600 = 16%, more than many bank loans.'},
-    {type:'choice', big:'You also pay: sneakers €20, headphones €15 and a jacket €25 a month. With the phone, how much of next month\'s salary is already spent?',
-     opts:['€58','€80','€118','€200'], a:2, explain:'€20 + €15 + €25 + €58 = €118 a month, before rent or food. Small plans stack up.'},
-    {type:'choice', big:'Why does "pay later" feel cheaper than it is?',
-     opts:['Because it is always 0%','Small monthly numbers hide the total, so paying hurts less','Shops lose money on it'], a:1,
-     explain:'Splitting a price softens the "pain of paying". Always multiply: monthly × months.'},
+{ id:'rent', topic:'rent', w:3, title:'Your first flat',
+  cond:L => (L.housing === 'parents' || L.housing === 'dorm') && L.job && !L.student && L.age <= 35,
+  text:L => { L._rent = Math.round(CITIES[L.city] * rnd(0.9, 1.1) * L.price / 10) * 10; return `A 1-room flat in ${L.city}: <b>${eur(L._rent)} a month</b>. The landlord on Messenger: "Sign today, three others want it!" The contract says the deposit is returned "if the landlord is satisfied" and utilities will be "agreed later".`; },
+  lesson:'Red flags: pressure to sign today, vague deposit terms, "utilities agreed later" and cash payments. Ask for last winter\'s bills and a photo list of any damage. Pay by bank transfer so you have proof.',
+  choices:L => [
+    {t:'✍️ Sign today before someone else does', go:L => { L.housing = 'flat'; L.rent = L._rent; L.rentTrap = true; L.cash -= L._rent * 2; L.happy += 8; return {r:`You moved in. You paid rent plus a deposit: ${eur(L._rent * 2)}. The winter heating bills turn out to be huge.`, good:false}; }},
+    {t:'🔎 Ask for last winter\'s bills and fix the deposit clause', sub:'Takes a few days', go:L => { L.housing = 'flat'; L.rent = L._rent; L.cash -= L._rent * 2; L.happy += 8; L.iq += 5; return {r:'The landlord agreed to clear terms. You moved in knowing your real monthly cost.', good:true}; }},
+    {t:'🏡 Stay home one more year and save', go:L => { L.happy -= 4; L.iq += 2; return {r:'Not glamorous, but your savings will thank you.', good:true}; }},
   ]},
-{ id:'inflation', e:'📉', title:'€1,000 under the mattress', moment:'Saving your first money', job:'job_invest', pain:'p_inflation', gain:'g_grow',
-  rogers:{adv:3, comp:3, cplx:3, trial:5, obs:3},
-  hyp:'If students play with the inflation slider, at least 70% will say it was useful.',
-  share:'€1,000 kept at 0% loses ~€180 of value in 5 years at 4% inflation. See it on Finingo:',
-  steps:[
-    {type:'story', moment:'Your first savings', big:'Grandma gave you €1,000. You keep it "safe" in a 0% account.',
-     html:`<div class="fact">📊 In 2022, consumer prices in Lithuania rose about <b>19%</b> in one year (Eurostat, HICP).</div><p class="muted">Inflation means the same euro buys less each year.</p>`},
-    {type:'slider', big:'With 4% inflation a year, what will your €1,000 be worth in 5 years, in today\'s prices?', min:600, max:1000, step:5, start:950, answer:821.93, tol:30,
-     explain:'About €822. You lost ~€178 of buying power without spending anything.'},
-    {type:'inflation', big:'Play with it: inflation and time.'},
-    {type:'choice', big:'Your savings account pays 2% a year, inflation is 4%. What is your real return?',
-     opts:['+6%','+2%','−2%','0%'], a:2, explain:'Real return ≈ interest − inflation = 2% − 4% = −2%.'},
-    {type:'choice', big:'Money you won\'t need for 5+ years. Which option usually protects it best from inflation?',
-     opts:['Cash at home','A 0% current account','A diversified long-term fund or a deposit that beats inflation'], a:2,
-     explain:'Over long periods, cash at 0% always loses to inflation. Diversified investing carries risk but usually beats it.'},
+{ id:'bnpl', topic:'bnpl', w:3, title:'"Pay later" at checkout',
+  cond:L => L.age <= 40,
+  text:L => `Your phone is broken. A new one costs <b>${eur(600 * L.price)}</b>. At checkout a button says: <b>"Pay later: only ${eur(58 * L.price)}/month for 12 months"</b>.`,
+  lesson:'12 × €58 = €696, which is €96 (16%) more than the price. Small monthly numbers hide the total, and several "pay later" plans stack up quickly. Always multiply: monthly payment × number of months.',
+  choices:L => [
+    {t:`📱 Pay later: ${eur(58 * L.price)} × 12`, go:L => { addDebt(L, {name:'"Pay later" phone', bal:696 * L.price, pay:58 * L.price}); L.happy += 3; return {r:`New phone today. Total you'll pay: ${eur(696 * L.price)} (${eur(96 * L.price)} more than the price).`, good:false}; }},
+    {t:'💶 Pay the full price now', ok:L => L.cash >= 600 * L.price, go:L => { L.cash -= 600 * L.price; L.happy += 3; return {r:'Paid. No debt, no surprises.', good:true}; }},
+    {t:`🔁 Buy a cheaper ${eur(250 * L.price)} phone`, ok:L => L.cash >= 250 * L.price, go:L => { L.cash -= 250 * L.price; L.iq += 3; return {r:`It does everything you need. You saved ${eur(350 * L.price)}.`, good:true}; }},
   ]},
-{ id:'credit', e:'💳', title:'The credit card trap', moment:'A €1,000 laptop on credit', job:'job_firstjob', pain:'p_credit', gain:'g_debtfree',
-  rogers:{adv:4, comp:3, cplx:4, trial:5, obs:2},
-  hyp:'If students see how long the minimum payment takes, at least 70% will say it was useful.',
-  share:'Paying only the minimum on a €1,000 card at 20% takes 8+ years. Learn why on Finingo:',
-  steps:[
-    {type:'story', moment:'A card in your new banking app', big:'You buy a €1,000 laptop with a credit card at 20% interest a year.',
-     html:`<div class="card coral"><b>Minimum payment this month: €30</b><br><small>3% of your balance, at least €15</small></div>`},
-    {type:'choice', big:'If you pay only the minimum every month, how long until it is paid off?',
-     opts:['About 10 months','About 2 years','Over 8 years','It is paid off right away'], a:2,
-     explain:'99 months (over 8 years), and you pay about €838 in interest on a €1,000 laptop.'},
-    {type:'choice', big:'Instead, you pay €100 every month. What happens?',
-     opts:['Paid off in about 1 year, ~€103 interest','Paid off in about 5 years','The interest stays the same'], a:0,
-     explain:'12 months and about €103 of interest. Paying more saves you ~€735.'},
-    {type:'choice', big:'An ad says: "Quick loan, 0% on your first loan!" What do you check first?',
-     opts:['How fast the money arrives','The total cost and the annual rate (BVKKMN, the APR in Lithuania)','How nice the app looks'], a:1,
-     explain:'BVKKMN shows the full yearly cost, including fees. "0%" offers often end after the first loan.'},
+{ id:'hype', topic:'invest', w:3, title:'TikTok says it will 10×',
+  cond:L => L.age <= 50 && L.cash + L.savings > 300,
+  text:L => `A creator with 2M followers: "This coin will 10× by Friday 🚀". Three friends in your group chat already bought.`,
+  lesson:'Ask "who earns if I buy?". Hype posts often benefit the poster first. A diversified index fund is boring, but historically it has grown about 5–8% a year over long periods. That is not guaranteed.',
+  choices:L => [
+    {t:`🚀 Put ${eur(Math.min(1000 * L.price, L.cash + L.savings))} into the coin`, go:L => { const a = Math.min(1000 * L.price, L.cash + L.savings); takeMoney(L, a); L.hype += a; return {r:'You bought. You\'ll find out next year how it went…', good:false}; }},
+    {t:'📈 Put the same money into an index fund instead', go:L => { const a = Math.min(1000 * L.price, L.cash + L.savings); takeMoney(L, a); L.invest += a; L.iq += 4; return {r:`${eur(a)} is now in a diversified fund.`, good:true}; }},
+    {t:'🙅 Ignore it', go:L => { L.iq += 2; return {r:'Your friends keep posting rockets. You keep your money.', good:true}; }},
   ]},
-{ id:'invest', e:'📈', title:'TikTok says it will 10×', moment:'Opening an investing app', job:'job_invest', pain:'p_tiktok', gain:'g_grow',
-  rogers:{adv:4, comp:3, cplx:3, trial:5, obs:4},
-  hyp:'If students compare a hype tip with compound growth, at least 70% will say it was useful.',
-  share:'€50 a month for 10 years at ~6% ≈ €8,194. Boring beats hype. Try it on Finingo:',
-  steps:[
-    {type:'story', moment:'Your feed, 23:47', big:'A creator with 2M followers: "This coin will 10× by Friday 🚀"',
-     html:`<p class="muted">Your group chat is buzzing. Three friends already bought.</p>`},
-    {type:'choice', big:'What is a likely reason they post it?',
-     opts:['They want you to get rich','They may earn if followers buy, or they are paid to promote it','It is financial advice backed by evidence'], a:1,
-     explain:'Ask "who earns if I buy?" Hype posts often benefit the poster first.'},
-    {type:'slider', big:'Boring option: €50 a month into a diversified fund at ~6% a year for 10 years. Guess the result.', min:5000, max:12000, step:50, start:6000, answer:8194, tol:400,
-     explain:'≈ €8,194. You put in €6,000; ~€2,194 is compound growth (returns earning returns). Not guaranteed, but evidence-based.'},
-    {type:'compound', big:'Play with it: monthly amount, years and return.'},
-    {type:'choice', big:'Fund A charges 0.2% a year, Fund B 2%. €100 a month for 20 years. What does the higher fee cost you?',
-     opts:['About €500','About €2,000','About €9,700'], a:2,
-     explain:'At ~7% before fees: €50,846 vs €41,103. Small % fees eat big money.'},
-    {type:'choice', big:'A good rule before investing:',
-     opts:['Go all-in while it\'s hot','Emergency fund first, only invest money you won\'t need for years, and diversify','Follow whoever has the most followers'], a:1,
-     explain:'Plan and evidence beat hype and fear of missing out.'},
+{ id:'card', topic:'credit', w:2, title:'A credit card offer',
+  cond:L => !L.card && L.job && L.age <= 45,
+  text:L => `Your bank offers a credit card with a ${eur(2000 * L.price)} limit at <b>20% a year</b>. You want a new ${eur(1000 * L.price)} laptop.`,
+  lesson:'Paying only the minimum (3% of the balance, at least €15) on €1,000 at 20% takes over 8 years and costs about €838 in interest. Paying €100 a month clears it in 1 year with about €103 of interest.',
+  choices:L => [
+    {t:'💳 Get the card, buy the laptop, pay the minimum', go:L => { L.card = true; addDebt(L, {name:'Credit card', bal:1000 * L.price, rate:0.20, minPct:0.03}); L.happy += 3; return {r:'Laptop: yours. Minimum payment: tiny. The interest: not so tiny.', good:false}; }},
+    {t:'💳 Get the card, but repay €100 a month', go:L => { L.card = true; addDebt(L, {name:'Credit card (€100/month)', bal:1000 * L.price, rate:0.20, pay:100 * L.price}); L.happy += 3; L.iq += 3; return {r:'You have a plan: paid off in about a year.', good:true}; }},
+    {t:'🙅 No card: save up for the laptop', go:L => { L.iq += 3; L.happy -= 2; return {r:'You\'ll buy it in a few months, with no interest.', good:true}; }},
+  ]},
+{ id:'quickloan', topic:'credit', w:2, title:'"Approved in 5 minutes!"',
+  cond:L => L.age <= 40,
+  text:L => `Your friends are going to Spain. You're ${eur(800 * L.price)} short. An app offers a quick loan: "0% fees on your first loan!*". The small print says: <b>BVKKMN 60%</b>.`,
+  lesson:'BVKKMN is the annual percentage rate (APR) in Lithuania: the total yearly cost of a loan, including fees. Always compare it. "0%" offers often apply only to the first loan or the first month.',
+  choices:L => [
+    {t:'📲 Take the quick loan', go:L => { addDebt(L, {name:'Quick loan', bal:800 * L.price, rate:0.60, pay:65 * L.price}); L.happy += 10; return {r:'Spain was amazing. The loan app now sends reminders every week.', good:false}; }},
+    {t:'🏖️ Pay for a cheaper trip from savings', ok:L => L.cash + L.savings >= 400 * L.price, go:L => { takeMoney(L, 400 * L.price); L.happy += 6; return {r:'A weekend in Palanga instead. Still fun, and no debt.', good:true}; }},
+    {t:'⏳ Skip it and save for next year', go:L => { L.happy -= 4; L.iq += 2; return {r:'FOMO is real, but so is a 60% APR.', good:true}; }},
+  ]},
+{ id:'inflation', topic:'inflation', w:1, title:'Prices are exploding',
+  cond:L => !L.seen.inflation || L.age - L.seen.inflation > 15,
+  text:L => `Energy prices shot up. This year prices will rise about <b>15%</b>, like in 2022, when consumer prices in Lithuania rose about 19% (Eurostat). You have ${eur(L.cash)} in cash.`,
+  lesson:'Inflation means each euro buys less. Your real return is roughly interest minus inflation: at 2% interest and 15% inflation, you lose about 13% of buying power. Cash suffers the most.',
+  choices:L => [
+    {t:'🛏️ Keep it as cash, it\'s safe', go:L => { L.forceInfl = 0.15; return {r:`Your ${eur(L.cash)} will buy about 13% less next year.`, good:false}; }},
+    {t:'🏦 Move half into a term deposit', go:L => { L.forceInfl = 0.15; const a = L.cash / 2; L.cash -= a; L.savings += a; L.depRate = 0.04; return {r:`Deposit rates went up to 4%, which still doesn't beat 15% inflation, but it helps.`, good:true}; }},
+    {t:'📈 Invest half for the long term', go:L => { L.forceInfl = 0.15; const a = L.cash / 2; L.cash -= a; L.invest += a; L.iq += 3; return {r:'Over the long run, investments have usually grown faster than prices.', good:true}; }},
+  ]},
+{ id:'emergency', topic:'emergency', w:3, title:'Something broke',
+  cond:L => L.age >= 19,
+  text:L => { L._bill = Math.round(pick([800, 900, 1200]) * L.price); return `${pick(['Your tooth needs a crown','Your laptop died','Your car needs repairs','Your bike was stolen and you need a new one for work'])}. The bill: <b>${eur(L._bill)}</b>.`; },
+  lesson:'Keep an emergency fund of 3–6 months of expenses in a savings account. Without one, every surprise turns into expensive debt.',
+  choices:L => [
+    {t:'🏦 Pay from my savings', ok:L => L.savings + L.cash >= L._bill, go:L => { takeMoney(L, L._bill); L.iq += 2; return {r:'Paid. That\'s exactly what an emergency fund is for.', good:true}; }},
+    {t:'📲 Take a quick loan (BVKKMN 55%)', go:L => { addDebt(L, {name:'Emergency quick loan', bal:L._bill, rate:0.55, pay:Math.max(40 * L.price, L._bill / 15)}); return {r:'Fixed today, paid for (expensively) over the next years.', good:false}; }},
+    {t:'🤷 Ignore it for now', go:L => { L.health -= 8; L.happy -= 6; return {r:'Ignoring it made things worse. Your health and mood dropped.', good:false}; }},
+  ]},
+{ id:'pension', topic:'invest', w:2, title:'Pension: start now?',
+  cond:L => L.job && !L.pillar && L.age >= 21 && L.age <= 45,
+  text:L => `HR asks: do you want to join a 2nd-pillar pension fund? <b>3% of your gross salary</b> goes into a fund, and the state adds a top-up.`,
+  lesson:'Money invested early has decades to grow: compound growth means returns earn their own returns. Starting at 25 instead of 35 can mean a much bigger pot at 65. (Simplified: we model a 3% contribution plus a state top-up.)',
+  choices:L => [
+    {t:'✅ Join: 3% of my gross goes to the fund', go:L => { L.pillar = true; L.iq += 3; return {r:'Your net pay dropped a little. Your future self says thanks.' + payslipHTML(L, L.job.gross, true), good:true}; }},
+    {t:'⏭️ Not now, I want my full net pay', go:L => ({r:'Maybe later. Every year you wait is a year of growth missed.', good:false})},
+  ]},
+{ id:'home', topic:'rent', w:2, title:'Buy a flat?',
+  cond:L => L.housing !== 'own' && L.age >= 25 && L.age <= 55 && L.savings + L.cash + L.invest >= 13000 * L.price,
+  text:L => { L._price = Math.round(CITIES[L.city] * 160 * L.price / 1000) * 1000; L._mort = annuity(L._price * 0.85, 0.04, 360); return `A flat in ${L.city} costs <b>${eur(L._price)}</b>. You need 15% down (${eur(L._price * 0.15)}). Mortgage: 4% for 30 years = <b>${eur(L._mort)}/month</b>. Rent for a similar flat: about ${eur(CITIES[L.city] * L.price)}.`; },
+  lesson:'A mortgage builds ownership, but you also pay interest, maintenance and taxes, and you are tied to one place. Renting and investing the difference can also work. Compare the total monthly cost, not just the rent and the mortgage payment.',
+  choices:L => [
+    {t:'🔑 Buy it with a mortgage', ok:L => L.savings + L.cash + L.invest >= L._price * 0.15, go:L => { takeMoney(L, L._price * 0.15, true); addDebt(L, {name:'Mortgage', bal:L._price * 0.85, rate:0.04, pay:L._mort}); L.home = L._price; L.housing = 'own'; L.rent = 0; L.rentTrap = false; L.happy += 10; return {r:`You own a flat! The bank owns 85% of it, for now.`, good:true}; }},
+    {t:'📈 Keep renting and invest the difference', go:L => { const a = Math.max(0, Math.min(L.cash, 3000 * L.price)); L.cash -= a; L.invest += a; return {r:`You put ${eur(a)} into a fund and stay flexible.`, good:true}; }},
+  ]},
+{ id:'offer', topic:'payslip', w:2, title:'A better offer',
+  cond:L => L.job && !L.retired && L.age <= 58,
+  text:L => { L._g = Math.round(L.job.gross * 1.2 / 10) * 10; return `Another company offers you <b>${eur(L._g)} gross</b> (+20%). Your boss doesn't know yet.`; },
+  lesson:'Changing jobs is often the fastest way to a higher salary. Compare the NET difference, not just the gross: a 20% higher gross is less than 20% more net, because your tax-free amount (NPD) shrinks.',
+  choices:L => [
+    {t:'🚀 Switch jobs', go:L => { const old = payslipL(L, L.job.gross).net; L.job.gross = L._g; const nw = payslipL(L, L._g).net; if (chance(0.1)){ L.happy -= 8; return {r:`New job, new stress: the team is chaotic. Still, your net went from ${eur(old)} to ${eur(nw)}.`, good:true}; } L.happy += 4; return {r:`Your net went from ${eur(old)} to ${eur(nw)} a month: +${Math.round((nw/old-1)*100)}% net for +20% gross.`, good:true}; }},
+    {t:'🤝 Ask your boss to match it', go:L => { const ok = chance(0.3 + L.iq / 250); if (ok){ L.job.gross = Math.round(L._g * 0.95); return {r:`Your boss offered ${eur(L.job.gross)}. You stayed and got the raise.`, good:true}; } return {r:'Your boss said no. You stayed anyway.', good:false}; }},
+    {t:'😌 Stay where I am', go:L => ({r:'Comfort has a price: this time, about 20% of your salary.', good:false})},
+  ]},
+{ id:'windfall', topic:'invest', w:1, title:'Unexpected money!',
+  cond:L => L.age >= 20,
+  text:L => { L._w = Math.round(pick([3000, 5000]) * L.price); return `${pick(['Your aunt left you','You got a year-end bonus of','You won a business competition prize of'])} <b>${eur(L._w)}</b>.`; },
+  lesson:'Pay off expensive debt first: paying off a 20% loan is like earning a guaranteed 20%. Then build an emergency fund, and invest the rest for the long term.',
+  choices:L => [
+    {t:'🛍️ Treat myself', go:L => { L.cash += L._w * 0.1; L.happy += 12; return {r:'New clothes, a trip, a great party. It was gone fast.', good:debtTotal(L) === 0 && L.savings > 3000}; }},
+    {t:'💳 Pay off my most expensive debt first', ok:L => L.debts.length > 0, go:L => { let m = L._w; L.debts.sort((a,b) => b.rate - a.rate); for (const d of L.debts){ const p = Math.min(d.bal, m); d.bal -= p; m -= p; } L.debts = L.debts.filter(d => d.bal > 1); L.savings += m; L.iq += 4; return {r:'Expensive debt gone. That\'s a guaranteed return.', good:true}; }},
+    {t:'📈 Invest it for the long term', go:L => { L.invest += L._w; L.iq += 2; return {r:`${eur(L._w)} is now working for you.`, good:debtTotal(L) < 1000}; }},
+  ]},
+{ id:'scam', topic:'emergency', w:2, title:'SMS from "your bank"',
+  cond:L => L.cash + L.savings > 200,
+  text:L => `"Your account is BLOCKED. Log in within 1 hour: bank-lt-secure.co/login"`,
+  lesson:'Banks never ask you to log in through a link in an SMS. Call the number on your card or open the bank app yourself. Urgency is the scammer\'s main tool.',
+  choices:L => [
+    {t:'🔗 Click and log in quickly', go:L => { const a = Math.min(L.cash + L.savings, 1500 * L.price); takeMoney(L, a); L.happy -= 10; return {r:`It was a scam. ${eur(a)} disappeared from your account.`, good:false}; }},
+    {t:'📞 Call the bank on the number on my card', go:L => { L.iq += 4; return {r:'The bank confirmed it\'s a scam. You reported it.', good:true}; }},
+  ]},
+{ id:'lotto', topic:'invest', once:true, w:1, title:'A lottery habit?',
+  cond:L => L.age >= 18,
+  text:L => `Your colleagues play the lottery every week: €2 a ticket, a jackpot of millions.`,
+  lesson:'The expected value of a lottery ticket is negative: on average you get back much less than you pay. €2 a week is €104 a year. Invested over 40 years, that could become well over €10,000.',
+  choices:L => [
+    {t:'🎟️ Play every week', go:L => { L.lotto = true; return {r:'You now play every week. Fingers crossed.', good:false}; }},
+    {t:'📈 Put the €104 a year into a fund instead', go:L => { L.iq += 3; const a = Math.max(0, Math.min(L.cash, 104 * L.price)); L.cash -= a; L.invest += a; return {r:'Boring, but the odds are on your side.', good:true}; }},
+  ]},
+{ id:'car', topic:'credit', once:true, w:1, title:'You need a car',
+  cond:L => !L.car && L.job && L.age >= 22 && L.age <= 50,
+  text:L => `Your new office is out of town. A new car costs <b>${eur(25000 * L.price)}</b> on a lease (7% for 5 years = ${eur(annuity(25000 * L.price, 0.07, 60))}/month), or a used one costs ${eur(6000 * L.price)}.`,
+  lesson:'Cars lose value fast: a new car can lose a big part of its value in the first few years. Financing a depreciating asset means paying interest on something that is shrinking.',
+  choices:L => [
+    {t:'✨ New car on a lease', go:L => { L.car = true; addDebt(L, {name:'Car lease', bal:25000 * L.price, rate:0.07, pay:annuity(25000 * L.price, 0.07, 60)}); L.happy += 8; return {r:'That new-car smell! And 60 monthly payments.', good:false}; }},
+    {t:'🚗 Used car, paid in cash', ok:L => L.cash + L.savings >= 6000 * L.price, go:L => { L.car = true; takeMoney(L, 6000 * L.price); L.happy += 4; return {r:'Not shiny, but it\'s all yours.', good:true}; }},
+    {t:'🚌 Bus and bike', go:L => { L.health += 5; L.iq += 2; return {r:'Cheaper and healthier. A bit slower.', good:true}; }},
+  ]},
+{ id:'kids', topic:'emergency', once:true, w:1, title:'A family?',
+  cond:L => L.age >= 26 && L.age <= 40,
+  text:L => `Your partner asks: "Should we have a baby?" A child costs roughly ${eur(260 * L.price)} a month (after the state's monthly child benefit) for many years.`,
+  lesson:'Big life choices are also money choices. Plan for them: a buffer of savings and stable income make it far less stressful.',
+  choices:L => [
+    {t:'👶 Yes!', go:L => { L.kids += 1; L.happy += 15; return {r:'Welcome to the family! Sleep is now a luxury.', good:L.savings > 2000 * L.price}; }},
+    {t:'⏳ Not yet', go:L => ({r:'Maybe later.', good:true})},
+  ]},
+{ id:'layoff', topic:'emergency', w:1, title:'Layoffs',
+  cond:L => L.job && !L.retired && L.age >= 22 && L.age <= 60,
+  text:L => `Your company is cutting jobs, and you're one of them. Sodra pays an unemployment benefit for a few months (simplified here: about 45% of your salary for 6 months).`,
+  lesson:'This is why you keep 3–6 months of expenses saved. With a buffer, you can look for a good job instead of grabbing the first one.',
+  choices:L => [
+    {t:'⚡ Take the first job I can find (−15% pay)', go:L => { L.job.gross = Math.round(L.job.gross * 0.85); L.happy -= 5; return {r:'Back at work quickly, but for less money.', good:L.savings < 2000 * L.price}; }},
+    {t:'🔍 Live on savings and the benefit, find a better job', go:L => { const buffer = L.savings + L.cash > 3 * monthlyCost(L); L.benefit = L.job.gross * 0.45; L.unemployed = 6; L._back = Math.round(L.job.gross * 1.05); L.job = null; L.pending = 'rehire'; return {r:'Six months to find something better.', good:buffer}; }},
   ]},
 ];
-const LBY = Object.fromEntries(L.map(l => [l.id, l]));
-/* Pains with no lesson yet = gaps on the canvas → backlog */
-const painLesson = p => L.find(l => l.pain === p);
-
-/* ---------- Rogers ---------- */
-const ROG = {adv:'Relative advantage', comp:'Compatibility', cplx:'Complexity', trial:'Trialability', obs:'Observability'};
-function rogScore(r){ return ((r.adv + r.comp + (6 - r.cplx) + r.trial + r.obs) / 25 * 100) | 0; }
-function rogWarnings(r){
-  const w = [];
-  if (r.cplx >= 4) w.push('Too complex to be adopted: split it into two shorter lessons.');
-  if (r.obs <= 2) w.push('Low observability: add a result card people want to share.');
-  if (r.adv <= 3) w.push('Weak relative advantage: use the user\'s own numbers, not examples.');
-  if (r.comp <= 2) w.push('Low compatibility: trigger it at the real moment (payday, first rent).');
-  return w;
+const EVBY = Object.fromEntries(EVENTS.map(e => [e.id, e]));
+function takeMoney(L, a, inclInvest){
+  let m = a; const fromCash = Math.max(0, Math.min(L.cash, m)); L.cash -= fromCash; m -= fromCash;
+  const fromSav = Math.min(L.savings, m); L.savings -= fromSav; m -= fromSav;
+  if (inclInvest && m > 0){ const fi = Math.min(L.invest, m); L.invest -= fi; m -= fi; }
+  L.cash -= m;   // may go negative → becomes overdue bills at year end
 }
 
-/* ---------- ordering: VPC pains + segment + job ---------- */
-function orderedLessons(){
-  const score = l => {
-    let s = 0;
-    if (S.pains.includes(l.pain)) s += 10;
-    if (S.gains.includes(l.gain)) s += 3;
-    if (S.job === l.job) s += 4;
-    if (S.segment === 'employer' && l.id === 'payslip') s += 50;
-    if (S.segment === 'university' && l.id === 'flat') s += 50;
-    return s;
-  };
-  return L.map((l, i) => ({l, s:score(l), i})).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.l);
-}
-
-/* ---------- streak & xp ---------- */
-function award(xp){
-  S.xp += xp;
-  const t = today();
-  if (S.lastDay !== t){
-    const y = new Date(Date.now() - 864e5).toISOString().slice(0,10);
-    S.streak = (S.lastDay === y) ? S.streak + 1 : 1;
-    S.lastDay = t;
+/* ---------- one year of life ---------- */
+function ageUp(){
+  const L = S.life;
+  L.infl = L.forceInfl ?? rnd(0.015, 0.045); L.forceInfl = null;
+  const k = 1 + L.infl;
+  for (let m = 0; m < 12; m++){
+    if (L.job){
+      const p = payslipL(L, L.job.gross); let net = p.net;
+      if (L.pillar){ net -= L.job.gross * 0.03; L.pension += L.job.gross * 0.03 + 25 * L.price; }
+      L.cash += net; L.taxes += (L.job.gross - p.net) / L.price;
+    } else if (L.retired) L.cash += L.pensionM;
+    else if (L.student) L.cash += 160 * L.price;
+    else if (L.unemployed > 0){ L.cash += L.benefit; L.unemployed--; }
+    else L.cash += 200 * L.price;   // social assistance (simplified)
+    L.cash -= monthlyCost(L) * (1 + L.infl * (m - 6) / 12);
+    for (const d of L.debts){
+      const i = d.bal * d.rate / 12; d.bal += i; L.intPaid += i / L.price;
+      let pay = d.minPct ? Math.max(d.bal * d.minPct, 15) : d.pay; pay = Math.min(pay, d.bal);
+      d.bal -= pay; L.cash -= pay;
+    }
+    L.debts = L.debts.filter(d => d.bal > 0.5);
   }
+  if (L.cash < 0){
+    const od = L.debts.find(d => d.name === 'Overdue bills');
+    if (od){ od.bal += -L.cash; od.pay = Math.max(30, od.bal * 0.05); }
+    else addDebt(L, {name:'Overdue bills', bal:-L.cash, rate:0.25, pay:Math.max(30, -L.cash * 0.05)});
+    say(L, `⚠️ You ran out of money: ${eur(-L.cash)} of bills became debt at 25% a year.`);
+    L.cash = 0; L.happy -= 6;
+  }
+  const annualNet = (L.job ? payslipL(L, L.job.gross).net : L.retired ? L.pensionM : 400 * L.price) * 12;
+  const badDebt = L.debts.filter(d => d.name !== 'Mortgage').reduce((s, d) => s + d.bal, 0);
+  if (badDebt > Math.max(15000 * L.price, 2 * annualNet)){
+    L.debts = L.debts.filter(d => d.name === 'Mortgage'); L.savings = 0; L.invest = 0; L.crypto = 0; L.cash = 0;
+    L.happy -= 25; L.health -= 5;
+    say(L, `⚖️ Personal bankruptcy: your debts (${eur(badDebt)}) grew bigger than you could ever repay. A court process wiped your savings and investments, and years of strict budgeting follow. Expensive debt snowballs.`);
+  }
+  /* assets */
+  const sv = L.savings * L.depRate; L.savings += sv; L.gains += sv / L.price;
+  const r = gauss(0.065, 0.14); const ig = L.invest * r; L.invest += ig; L.gains += ig / L.price;
+  if (Math.abs(r) > 0.18 && L.invest > 500) say(L, r > 0 ? `📈 Great year on the markets: your fund grew ${Math.round(r*100)}%.` : `📉 Bad year on the markets: your fund fell ${Math.round(-r*100)}%. Long-term investors wait it out.`);
+  if (L.crypto){ const c = gauss(0.05, 0.6); const cg = Math.max(-L.crypto * 0.85, L.crypto * c); L.crypto += cg; L.gains += cg / L.price; say(L, `🪙 Crypto ${cg >= 0 ? 'up' : 'down'} ${Math.round(Math.abs(cg / (L.crypto - cg)) * 100)}% this year.`); }
+  if (L.hype){
+    const roll = Math.random(); const mult = roll < 0.7 ? 0.15 : roll < 0.9 ? 0.6 : 3;
+    const after = L.hype * mult; L.gains += (after - L.hype) / L.price;
+    say(L, mult > 1 ? `🚀 The hype coin actually went up 3×! ${eur(L.hype)} → ${eur(after)}. Lucky, not a strategy.` : `📉 The hype coin crashed: ${eur(L.hype)} → ${eur(after)}.`);
+    L.cash += after; L.hype = 0;
+  }
+  if (L.pension) L.pension *= 1 + gauss(0.05, 0.07);
+  L.home *= 1 + L.infl + rnd(-0.03, 0.04);
+  if (L.depRate > 0.025) L.depRate = Math.max(0.025, L.depRate - 0.005);
+  L.price *= k; L.rent *= k;
+  if (L.job) L.job.gross *= k + rnd(0, 0.035);
+  if (L.lotto && chance(0.01)){ L.cash += 1000 * L.price; say(L, '🎟️ Lottery: you won €1,000! (You\'ve spent more than that on tickets, though.)'); }
+  L.age++;
+  /* life stage changes */
+  if (L.student && L.age >= 22){ L.student = false; L.degree = true; L.housing = 'parents'; L.job = null; L.pending = 'firstjob'; say(L, '🎓 You graduated! Back at your parents\' place while you look for a job.'); }
+  if (L.unemployed === 0 && L.pending === 'rehire'){ L.pending = null; L.job = {title:'New job', gross:L._back}; say(L, `💼 You found a new job at ${eur(L._back)} gross.`); }
+  if (!L.retired && L.age >= 65){
+    const lastNet = L.job ? payslipL(L, L.job.gross).net : 600 * L.price;
+    L.pensionM = lastNet * 0.4 + L.pension / 240; L.retired = true; L.job = null; L.unemployed = 0; L.pending = null;
+    say(L, `🏖️ You retired! Sodra pension (simplified: ~40% of your last net pay) + your pension fund = ${eur(L.pensionM)} a month.`);
+  }
+  if (L.retired) L.pension = Math.max(0, L.pension - L.pension / 240 * 12);
+  if (L.kids && L.age > 58) L.kids = 0;
+  /* health & happiness */
+  L.health += (L.gym ? 1 : 0) - (L.age > 40 ? 1 : 0) - (L.age > 65 ? 1.5 : 0) + rnd(-2, 1.5) - (L.happy < 30 ? 2 : 0);
+  const dRatio = debtTotal(L) / Math.max(1, (L.job ? payslipL(L, L.job.gross).net : 600 * L.price) * 12);
+  L.happy += (dRatio > 0.5 && L.housing !== 'own' ? -5 : 0) + (L.savings > 3 * monthlyCost(L) ? 2 : -1) + rnd(-3, 3);
+  L.health = clamp(L.health); L.happy = clamp(L.happy); L.iq = clamp(L.iq);
+  L.hist.push({age:L.age, nw:netWorth(L), real:netWorth(L) / L.price});
+  /* death */
+  const p = L.age < 55 ? 0.0015 : Math.pow((L.age - 55) / 45, 3) * 0.55 + (L.health < 25 ? 0.06 : 0);
+  if (chance(p) || L.age >= 103){
+    L.alive = false;
+    L.cause = L.age < 55 ? pick(['in a car accident','from a sudden illness']) : L.health < 25 ? 'after a long illness' : pick(['peacefully in their sleep','of heart disease','of old age, surrounded by family']);
+    endLife();
+    return null;
+  }
+  /* events */
+  if (L.pending === 'firstjob'){ L.pending = null; return 'firstjob'; }
+  if (chance(0.8)) return pickEvent(L);
+  return null;
+}
+function pickEvent(L){
+  const pool = EVENTS.filter(e => e.w > 0 && (!e.cond || e.cond(L)) && !(e.once && L.seen[e.id] !== undefined) && !(L.seen[e.id] !== undefined && L.age - L.seen[e.id] < 4));
+  if (!pool.length) return null;
+  const w = e => e.w * (isMyTopic(e.topic) ? 2.5 : 1);       // VPC: your pains come up more often
+  let t = Math.random() * pool.reduce((s, e) => s + w(e), 0);
+  for (const e of pool){ t -= w(e); if (t <= 0) return e.id; }
+  return pool[0].id;
+}
+function endLife(){
+  const L = S.life;
+  S.past.unshift({name:L.name, emoji:L.emoji, age:L.age, nw:netWorth(L), real:netWorth(L) / L.price, cause:L.cause, good:L.decisions.filter(d => d.good).length, n:L.decisions.length});
+  S.past = S.past.slice(0, 12);
   save();
 }
 
-function toast(msg){
-  const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg;
-  document.body.appendChild(d); setTimeout(() => d.remove(), 2200);
-}
-
 /* ================= RENDER ================= */
-let view = 'path';
-let ob = 0;               // onboarding step
-let cur = null;           // current lesson run
+let view = 'life';
+let ob = 0;
+let obTmp = {job:null, pains:[], gains:[], adopter:null};
+let preview = null;     // character preview for a new life
+let modal = null;       // {type:'event', id, result} | {type:'sheet', name}
+let amt = 500;
 
 function header(){
   return `<div class="top">
     <div class="brand">${mascot(30)}<span>Finingo</span></div>
-    <span class="pill" title="Day streak">🔥 ${S.streak}</span>
-    <span class="pill" title="XP">⭐ ${S.xp}</span>
+    ${S.past.length ? `<span class="pill" title="Lives lived">⚰️ ${S.past.length}</span>` : ''}
     <button class="lensbtn" id="lens" title="Show which course model is behind each part of the screen">🔍 Theory</button>
   </div>`;
 }
 function lensLegend(){
   return `<div class="card sky lenslegend"><b>🔍 Theory lens is on.</b><br><small>Every tag shows the course model behind that part of the screen: ${T('vpc','jobs, pains, gains')} ${T('rog','diffusion of innovations')} ${T('seg','who uses vs who pays')} ${T('lab','build, measure, learn')}</small></div>`;
 }
-
 function render(){
   document.body.classList.toggle('lens', !!S.lens);
   const app = $('#app');
-  if (!S.onboarded){ $('#tabs').style.display = 'none'; app.innerHTML = renderOnboarding(); bindOnboarding(); return; }
-  if (cur){ $('#tabs').style.display = 'none'; app.innerHTML = renderLesson(); bindLesson(); return; }
+  if (!S.onboarded){ $('#tabs').style.display = 'none'; app.innerHTML = renderOnboarding(); bindOnboarding(); $('#modal').innerHTML = ''; return; }
   $('#tabs').style.display = '';
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
-  const body = {path:renderPath, canvas:renderCanvas, lab:renderLab, segments:renderSegments}[view]();
+  const body = {life:renderLife, canvas:renderCanvas, lab:renderLab, segments:renderSegments}[view]();
   app.innerHTML = header() + `<div class="wrap">${lensLegend()}${body}</div>`;
   $('#lens').onclick = () => { S.lens = !S.lens; save(); render(); };
-  ({path:bindPath, canvas:bindCanvas, lab:bindLab, segments:bindSegments})[view]();
-  window.scrollTo(0, 0);
+  ({life:bindLife, canvas:bindCanvas, lab:bindLab, segments:bindSegments})[view]();
+  renderModal();
 }
 
 /* ---------- Onboarding (VPC customer profile + Rogers adopter category) ---------- */
-let obTmp = {job:null, pains:[], gains:[], adopter:null};
 function renderOnboarding(){
   const dots = `<div class="steps">${[0,1,2,3,4].map(i => `<i class="${i===ob?'on':''}"></i>`).join('')}</div>`;
-  if (ob === 0) return `<div class="wrap" style="padding-top:40px">${mascot(120)}
+  if (ob === 0) return `<div class="wrap" style="padding-top:36px">${mascot(120)}
     <h1 class="center">Finingo</h1>
-    <p class="center" style="font-size:18px"><b>Money basics for your first job and first flat.</b><br>2-minute life moments, not boring courses.</p>
+    <p class="center" style="font-size:18px"><b>Live a whole life. Make the money decisions. See where you end up.</b><br>Start at 18 in Lithuania. Get a job, rent a flat, say yes or no to "pay later", credit cards and TikTok tips. Then start over and do better.</p>
     <div class="fact">📊 Only <b>18%</b> of EU adults have a high level of financial literacy, and young people are among the groups that score lowest. <small>(Flash Eurobarometer 525, European Commission, 2023)</small></div>
-    <div class="card"><div class="row"><span style="font-size:28px">🇱🇹</span><small>Taxes and examples are based on <b>Lithuania 2026</b> (simplified). All people and companies in the stories are invented.</small></div></div>
-    <button class="btn" id="obnext">Start: no sign-up, 2 minutes</button>
+    <div class="card"><div class="row"><span style="font-size:28px">🇱🇹</span><small>Salaries and taxes follow <b>Lithuania 2026</b> rules (simplified). All characters, companies and events are invented.</small></div></div>
+    <button class="btn" id="obnext">Start: no sign-up</button>
     <p class="center" style="margin-top:8px">${T('rog','Trialability','Rogers: an innovation that can be tried without commitment is adopted faster.')}</p>
   </div>`;
   if (ob === 1) return `<div class="wrap" style="padding-top:28px">${dots}
     ${T('vpc','Customer jobs','VPC: what is the customer trying to get done?')}
-    <h2>What is your next money moment?</h2><p class="muted">Pick one. Your path will start there.</p>
+    <h2>What is your next money moment in real life?</h2><p class="muted">Pick one.</p>
     ${Object.entries(JOBS).map(([k,v]) => `<button class="opt ${obTmp.job===k?'sel':''}" data-job="${k}">${v.e} ${v.t}</button>`).join('')}
     <button class="btn" id="obnext" ${obTmp.job?'':'disabled'}>Continue</button></div>`;
   if (ob === 2) return `<div class="wrap" style="padding-top:28px">${dots}
     ${T('vpc','Customer pains','VPC: what annoys or worries the customer?')}
-    <h2>What worries you about money?</h2><p class="muted">Pick all that apply.</p>
+    <h2>What worries you about money?</h2><p class="muted">Pick all that apply. Your lives will put you in these situations more often.</p>
     ${Object.entries(PAINS).map(([k,v]) => `<button class="opt ${obTmp.pains.includes(k)?'sel':''}" data-pain="${k}">😟 ${v.t}</button>`).join('')}
     <button class="btn" id="obnext" ${obTmp.pains.length?'':'disabled'}>Continue</button></div>`;
   if (ob === 3) return `<div class="wrap" style="padding-top:28px">${dots}
@@ -492,266 +654,310 @@ function renderOnboarding(){
     ${T('rog','Adopter categories','Rogers: innovators, early adopters, early majority, late majority, laggards.')}
     <h2>A new app everyone will use next year comes out. You…</h2>
     ${Object.entries(ADOPTERS).map(([k,v]) => `<button class="opt ${obTmp.adopter===k?'sel':''}" data-ad="${k}">${v.q}</button>`).join('')}
-    <button class="btn" id="obnext" ${obTmp.adopter?'':'disabled'}>Build my path</button></div>`;
+    <button class="btn" id="obnext" ${obTmp.adopter?'':'disabled'}>Let's live!</button></div>`;
 }
 function bindOnboarding(){
   const n = $('#obnext');
-  if (n) n.onclick = () => {
-    if (ob === 4){ Object.assign(S, obTmp, {onboarded:true}); save(); view = 'path'; ob = 0; render(); return; }
-    ob++; render();
-  };
+  if (n) n.onclick = () => { if (ob === 4){ Object.assign(S, obTmp, {onboarded:true}); save(); view = 'life'; ob = 0; render(); return; } ob++; render(); window.scrollTo(0,0); };
   document.querySelectorAll('[data-job]').forEach(b => b.onclick = () => { obTmp.job = b.dataset.job; render(); });
   document.querySelectorAll('[data-pain]').forEach(b => b.onclick = () => { const k = b.dataset.pain; obTmp.pains = obTmp.pains.includes(k) ? obTmp.pains.filter(x => x!==k) : [...obTmp.pains, k]; render(); });
   document.querySelectorAll('[data-gain]').forEach(b => b.onclick = () => { const k = b.dataset.gain; obTmp.gains = obTmp.gains.includes(k) ? obTmp.gains.filter(x => x!==k) : [...obTmp.gains, k]; render(); });
   document.querySelectorAll('[data-ad]').forEach(b => b.onclick = () => { obTmp.adopter = b.dataset.ad; render(); });
 }
 
-/* ---------- Path ---------- */
-function labStats(id){
-  const f = S.feedback.filter(x => !id || x.lesson === id);
-  const up = f.filter(x => x.useful).length;
-  return {n:f.length, up, pct: f.length ? Math.round(up / f.length * 100) : 0};
-}
+/* ---------- Life screen ---------- */
 function adopterNudge(){
-  const st = labStats();
   const a = S.adopter;
-  if (a === 'innovator' || a === 'early') return `<div class="card violet">${T('rog','Nudge for '+ADOPTERS[a].t+'s','Rogers: early adopters are opinion leaders, so give them something to show.')}<b>You're an ${ADOPTERS[a].t.toLowerCase()} 🚀</b><br><small>Friends copy people like you. Finish a lesson and share your result card: that is how good habits spread.</small></div>`;
-  if (a === 'earlymaj' || a === 'latemaj') return `<div class="card mint">${T('rog','Nudge for the '+ADOPTERS[a].t.toLowerCase(),'Rogers: the majority adopts when it sees others already use it (social proof).')}<b>👥 You're not alone</b><br><small>${st.n ? `${st.up} of ${st.n} people who tested Finingo found their lesson useful.` : 'Your classmates are testing Finingo today.'} Each lesson takes 2 minutes.</small></div>`;
-  if (a === 'laggard') return `<div class="card gold">${T('rog','Nudge for laggards','Rogers: late adopters need low risk and a clear trigger moment.')}<b>No pressure.</b> <small>Set your payday below and do just one lesson that day. Nothing to install, nothing to pay.</small></div>`;
+  if (a === 'innovator' || a === 'early') return `<div class="card violet">${T('rog','Nudge for '+ADOPTERS[a].t.toLowerCase()+'s','Rogers: early adopters are opinion leaders, so give them something to show.')}<b>You're an ${ADOPTERS[a].t.toLowerCase()} 🚀</b><br><small>When your life ends, share your life story card. Friends copy people like you.</small></div>`;
+  if (a === 'earlymaj' || a === 'latemaj') return `<div class="card mint">${T('rog','Nudge for the '+ADOPTERS[a].t.toLowerCase(),'Rogers: the majority adopts when it sees others already doing it (social proof).')}<b>👥 You're not alone</b><br><small>${S.feedback.length ? `${S.feedback.filter(f=>f.useful).length} of ${S.feedback.length} players who tested Finingo found it useful.` : 'Your classmates are living their Finingo lives today.'} A whole life takes about 5 minutes.</small></div>`;
+  if (a === 'laggard') return `<div class="card gold">${T('rog','Nudge for laggards','Rogers: late adopters need low risk and low effort.')}<b>No pressure.</b> <small>Nothing to install, nothing to pay, and your mistakes here cost €0.</small></div>`;
   return '';
 }
 function segBanner(){
-  if (S.segment === 'employer') return `<div class="card sky">${T('seg','Employer version','Segment switch: the payer (employer) changes what the user sees.')}<b>🏢 Onboarding pack from UAB Pavyzdys</b> <small>(invented example employer)</small><br><small>Welcome to your first job! Start with your first payslip.</small></div>`;
-  if (S.segment === 'university') return `<div class="card sky">${T('seg','University version','Segment switch: the payer (university) changes what the user sees.')}<b>🎓 First-year orientation pack</b><br><small>Starting with "First flat": dorms and first rentals. Faculty challenge: 70% of first-years complete it by October.</small></div>`;
+  if (S.segment === 'employer') return `<div class="card sky">${T('seg','Employer version','Segment switch: the payer (employer) changes the game.')}<b>🏢 Onboarding pack from UAB Pavyzdys</b> <small>(invented example employer)</small><br><small>Every new life starts with a job offer and your first payslip.</small></div>`;
+  if (S.segment === 'university') return `<div class="card sky">${T('seg','University version','Segment switch: the payer (university) changes the game.')}<b>🎓 First-year orientation pack</b><br><small>Every new life starts as a first-year student in a dorm.</small></div>`;
   return '';
 }
-function paydayCard(){
-  let msg = '';
-  if (S.payday){
-    const d = new Date(); const day = d.getDate();
-    const dim = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
-    const left = S.payday >= day ? S.payday - day : dim - day + S.payday;
-    msg = left === 0 ? '💸 <b>It\'s payday!</b> Perfect moment for the payslip lesson.' : `Next payday in <b>${left} day${left===1?'':'s'}</b>. Your payslip lesson will be ready.`;
-  }
-  return `<div class="card">${T('rog','Compatibility','Rogers: fit the habit into moments people already have, such as payday.')}
-    <div class="row"><span style="font-size:26px">📅</span><div class="grow"><b>Payday reminder</b><br><small>${msg || 'Learn at the moment it matters.'}</small></div></div>
-    <div class="row" style="margin-top:10px"><select class="field" id="payday" style="margin:0">
-      <option value="">Pick your payday…</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}" ${S.payday===i+1?'selected':''}>Day ${i+1} of the month</option>`).join('')}
-    </select></div></div>`;
-}
-function renderPath(){
-  const ls = orderedLessons();
-  const done = Object.keys(S.done).length;
-  const next = ls.find(l => !S.done[l.id]);
-  return `
+function renderNewLife(){
+  preview = preview || newCharacter();
+  const c = preview, last = S.life && !S.life.alive ? S.life : null;
+  return `${last ? renderDeath(last) : ''}
   ${segBanner()}
-  <div class="card gold">
-    <div class="row"><div class="grow"><b>${JOBS[S.job]?.e||''} Your path: ${JOBS[S.job]?.t||''}</b><br><small>${done} of ${L.length} life moments done · ordered by your pains</small></div></div>
-    <div class="hbar"><i style="width:${done/L.length*100}%;background:var(--gold)"></i></div>
-    ${T('vpc','Path ordered by your pains and job','VPC: lessons that relieve the pains you picked come first.')}
+  <div class="card">
+    <h2>${last ? '🔁 Start a new life' : '👶 Your first life'}</h2>
+    ${T('rog','Trialability','Each life is a safe trial: mistakes cost nothing, so you can experiment.')}
+    <div class="who" style="margin:10px 0"><div class="avatar">${c.emoji}</div><div>
+      <b style="font-size:19px">${esc(c.name)}</b><br><small>18 years old · ${c.city}<br>${FAMILIES[c.fam].e} ${FAMILIES[c.fam].t} · starts with ${eur(FAMILIES[c.fam].cash)}</small></div></div>
+    <div class="row"><button class="btn ghost small" id="reroll">🎲 Another person</button><button class="btn small grow" id="startlife">Live this life →</button></div>
   </div>
-  ${adopterNudge()}
-  <div class="path">
-  ${ls.map(l => {
-    const mine = S.pains.includes(l.pain);
-    return `<button class="node" data-lesson="${l.id}">
-      <div class="bubble ${S.done[l.id]?'done':''} ${l===next?'rec':''}">${S.done[l.id]?'✅':l.e}</div>
-      <div class="nodeinfo"><b>${l.title}</b><small>${l.moment} · 2 min</small>
-        ${mine?`<span class="chip">🎯 relieves your pain</span>`:''}${l===next?` <span class="chip v">▶ next</span>`:''}
-      </div></button>`;
-  }).join('')}
+  ${!last ? adopterNudge() : ''}
+  ${S.past.length ? `<div class="card"><h3>⚰️ Past lives</h3>${S.past.map(p => `<div class="kv"><span>${p.emoji} ${esc(p.name)} <small>· died at ${p.age}</small><br><small>${p.good}/${p.n} good money decisions</small></span><b class="${p.real<0?'neg':''}" style="text-align:right">${eur(p.real)}<br><small style="font-weight:600">net worth, today's €</small></b></div>`).join('')}</div>` : ''}`;
+}
+function renderDeath(L){
+  const good = L.decisions.filter(d => d.good).length;
+  const realNW = netWorth(L) / L.price;
+  const best = Math.max(...S.past.map(p => p.real));
+  const lessons = [...new Map(L.decisions.map(d => [d.ev, d])).values()];
+  return `<div class="card center"><div class="tomb">🪦</div>
+    <h2>${esc(L.name)} died at ${L.age}</h2><p class="muted">${esc(L.name.split(' ')[0])} died ${L.cause}.</p>
+    <div class="row" style="justify-content:center;gap:24px;margin-top:6px">
+      <div><div class="stat ${realNW<0?'neg':'pos'}">${eur(realNW)}</div><small>net worth (in today's €)</small></div>
+      <div><div class="stat">${good}/${L.decisions.length}</div><small>good money decisions</small></div></div>
+    ${realNW >= best && S.past.length > 1 ? '<p><span class="chip m">🏆 Your best life so far!</span></p>' : ''}
   </div>
-  ${paydayCard()}
-  <p class="center"><small>All stories use invented people and companies. Tax maths: Lithuania 2026, simplified. Not financial advice.</small></p>`;
+  <div class="card"><h3>📈 Net worth over the life</h3>${nwChart(L)}<small class="muted">In today's euros (adjusted for inflation).</small></div>
+  <div class="card"><h3>🧾 Life in numbers</h3><small class="muted">All in today's euros.</small>
+    <div class="kv"><span>Taxes and social insurance paid</span><b>${eur(L.taxes)}</b></div>
+    <div class="kv"><span>Interest paid on debts</span><b class="neg">${eur(L.intPaid)}</b></div>
+    <div class="kv"><span>Interest and investment growth earned</span><b class="${L.gains<0?'neg':'pos'}">${eur(L.gains)}</b></div>
+    <div class="kv"><span>Prices rose over the life</span><b>×${L.price.toFixed(1)}</b></div></div>
+  <div class="card">${T('vpc','Pain relievers you faced','VPC: each decision relieves a pain from your profile.')}
+    <h3>💡 Money lessons from this life</h3>
+    ${lessons.map(d => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${d.good ? '✅' : '❌'} Age ${d.age}: ${esc(EVBY[d.ev].title)}</b> <span class="chip ${isMyTopic(EVBY[d.ev].topic)?'':'v'}">${TOPICS[EVBY[d.ev].topic].e} ${TOPICS[EVBY[d.ev].topic].t}${isMyTopic(EVBY[d.ev].topic)?' · your pain':''}</span><br><small>You chose: ${esc(d.choice)}</small><br><small class="muted">${EVBY[d.ev].lesson}</small></div>`).join('') || '<small class="muted">No big decisions this time.</small>'}
+  </div>
+  <div class="card gold">${T('rog','Observability','Rogers: when others can SEE the result, adoption spreads.')}
+    <b>📣 Share this life</b><p style="margin:6px 0 10px"><small>"${esc(shareText(L))}"</small></p>
+    <button class="btn gold small" id="share">Share life story</button></div>
+  ${L.fbDone ? '' : `<div class="card">${T('lab','Measure: user test','Rapid prototyping: every life collects feedback for the Lab.')}
+    <b>Which decision taught you the most?</b>
+    <select class="field" id="ftopic" style="margin-top:8px">${(([...new Set(L.decisions.map(d => EVBY[d.ev].topic))]).length ? [...new Set(L.decisions.map(d => EVBY[d.ev].topic))] : Object.keys(TOPICS)).map(t => `<option value="${t}">${TOPICS[t].e} ${TOPICS[t].t}</option>`).join('')}</select>
+    <b>Was this life useful for learning about money?</b>
+    <div class="row" style="margin:10px 0"><button class="opt" style="margin:0;text-align:center" data-u="1">👍 Yes</button><button class="opt" style="margin:0;text-align:center" data-u="0">👎 No</button></div>
+    <input class="field" id="fword" maxlength="40" placeholder="One word to describe it (optional)">
+    <button class="btn mint small" id="fsend">Send feedback to the Lab</button></div>`}`;
 }
-function bindPath(){
-  document.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => startLesson(b.dataset.lesson));
-  const p = $('#payday'); if (p) p.onchange = () => { S.payday = +p.value || null; save(); render(); };
+function shareText(L){
+  const good = L.decisions.filter(d => d.good).length;
+  return `My Finingo life: ${L.name} lived to ${L.age} with a net worth of ${eur(netWorth(L) / L.price)} (today's €), and made ${good}/${L.decisions.length} good money decisions. Can you do better?`;
+}
+function nwChart(L){
+  const h = L.hist; if (h.length < 2) return '';
+  const vals = h.map(x => x.real), mx = Math.max(...vals, 1), mn = Math.min(...vals, 0);
+  const X = i => i / (h.length - 1) * 300, Y = v => 118 - (v - mn) / (mx - mn || 1) * 104;
+  const pts = h.map((x, i) => `${X(i).toFixed(1)},${Y(x.real).toFixed(1)}`).join(' ');
+  return `<svg viewBox="-4 0 308 140" width="100%"><line x1="0" x2="300" y1="${Y(0)}" y2="${Y(0)}" stroke="#ECE6F5" stroke-width="2"/>
+    <polyline points="${pts}" fill="none" stroke="#5B3DF5" stroke-width="3" stroke-linejoin="round"/>
+    <text x="0" y="136" font-size="10" fill="#6B6888">age ${h[0].age}</text><text x="300" y="136" font-size="10" fill="#6B6888" text-anchor="end">age ${h[h.length-1].age}</text>
+    <text x="0" y="10" font-size="10" fill="#6B6888">${eur(mx)}</text></svg>`;
+}
+function housingLabel(L){ return {parents:'🏡 With parents', dorm:'🏫 Dorm', room:'🛏️ Rented room', flat:'🏠 Rented flat', own:'🔑 Own flat'}[L.housing]; }
+function renderLife(){
+  const L = S.life;
+  if (!L || !L.alive) return renderNewLife();
+  const nw = netWorth(L), d = debtTotal(L);
+  const net = L.job ? payslipL(L, L.job.gross).net - (L.pillar ? L.job.gross * 0.03 : 0) : 0;
+  const income = L.job ? net : L.retired ? L.pensionM : L.student ? 160 * L.price : L.unemployed ? L.benefit : 0;
+  const out = monthlyCost(L) + L.debts.reduce((s, x) => s + (x.minPct ? Math.max(x.bal * x.minPct, 15) : x.pay), 0);
+  const meter = (ic, label, v, col) => `<div class="meter"><span style="width:96px">${ic} ${label}</span><div class="hbar"><i style="width:${v}%;background:${col}"></i></div><span style="width:28px;text-align:right">${Math.round(v)}</span></div>`;
+  return `${segBanner()}
+  <div class="card">
+    <div class="who"><div class="avatar">${L.emoji}</div><div class="grow">
+      <b style="font-size:19px">${esc(L.name)}</b> <span class="chip v">Age ${L.age}</span><br>
+      <small>${L.city} · ${housingLabel(L)}${L.kids ? ` · 👶×${L.kids}` : ''}${L.car ? ' · 🚗' : ''}<br>
+      ${L.job ? `💼 ${esc(L.job.title)} · ${eur(L.job.gross)} gross → <b>${eur(net)}</b> net/month` : L.retired ? `🏖️ Retired · pension ${eur(L.pensionM)}/month` : L.student ? `🎓 Student · stipend and parents ~${eur(160 * L.price)}/month` : L.unemployed ? `🔍 Unemployed · Sodra benefit ${eur(L.benefit)}/month` : '🔍 No job yet: open 💼 Job to apply'}</small></div></div>
+    <div class="grid">
+      <div class="box"><small>💶 Cash</small><b class="${L.cash<0?'neg':''}">${eur(L.cash)}</b></div>
+      <div class="box"><small>🏦 Savings</small><b>${eur(L.savings)}</b></div>
+      <div class="box"><small>📈 Invested</small><b>${eur(L.invest + L.crypto + L.hype + L.pension)}</b></div>
+      <div class="box"><small>💳 Debt</small><b class="${d>0?'neg':''}">${eur(d)}</b></div>
+      <div class="box"><small>🏠 Home</small><b>${eur(L.home)}</b></div>
+      <div class="box" style="background:var(--violet2)"><small>🧮 Net worth</small><b class="${nw<0?'neg':''}">${eur(nw)}</b></div>
+    </div>
+    <div class="kv" style="margin-top:8px"><small>Each month: money in → money out</small><small><b class="pos">+${eur(income)}</b> → <b class="neg">−${eur(out)}</b></small></div>
+    <div style="margin-top:8px">${meter('😊','Happiness',L.happy,'var(--gold)')}${meter('❤️','Health',L.health,'var(--coral)')}${meter('🧠','Money IQ',L.iq,'var(--violet)')}</div>
+    <small class="muted">Inflation last year: ${(L.infl*100).toFixed(1)}% · prices ×${L.price.toFixed(2)} since age 18</small>
+  </div>
+  ${L.cash > 6 * monthlyCost(L) ? `<div class="card gold">${T('vpc','Pain reliever: inflation','Shows what inflation does to idle cash.')}💡 <b>${eur(L.cash)} is sitting in cash.</b><br><small>At ${(L.infl*100).toFixed(1)}% inflation it loses about ${eur(L.cash * L.infl)} of buying power a year. Keep 3–6 months of costs (${eur(3 * monthlyCost(L))}–${eur(6 * monthlyCost(L))}) as an emergency fund, and put the rest to work in 💶 Money.</small></div>` : ''}
+  ${debtTotal(L) > 0 && L.debts.some(d => d.rate >= 0.2) ? `<div class="card coral">💳 <b>Expensive debt:</b> <small>${L.debts.filter(d => d.rate >= 0.2).map(d => `${esc(d.name)} at ${Math.round(d.rate*100)}%`).join(', ')}. Paying it off early is a guaranteed return. Open 💶 Money.</small></div>` : ''}
+  <div class="acts">
+    <button data-sheet="job"><span class="ic">💼</span>Job</button>
+    <button data-sheet="money"><span class="ic">💶</span>Money</button>
+    <button data-sheet="home"><span class="ic">🏠</span>Home</button>
+    <button data-sheet="act"><span class="ic">🎯</span>Activities</button>
+  </div>
+  <div class="card feed"><h3>📜 Life story</h3>${L.log.slice().reverse().slice(0, 40).map(x => `<div class="yr"><b class="age">${x.age}</b><span>${x.t}</span></div>`).join('')}</div>
+  <div class="ageup"><button class="btn gold" id="ageup">＋ Age 1 year</button></div>`;
+}
+function bindLife(){
+  const L = S.life;
+  if (!L || !L.alive){
+    $('#reroll').onclick = () => { preview = newCharacter(); render(); };
+    $('#startlife').onclick = () => {
+      S.life = newLife(preview); preview = null;
+      const nl = S.life; nl.hist.push({age:18, nw:netWorth(nl), real:netWorth(nl)});
+      say(nl, `👶 ${nl.name} turns 18 in ${nl.city}. ${FAMILIES[nl.fam].t}. Starting money: ${eur(nl.cash)}.`);
+      save(); window.scrollTo(0,0);
+      if (S.segment === 'employer'){ nl.seen.school = 18; openEvent('firstjob'); }
+      else if (S.segment === 'university'){ nl.seen.school = 18; nl.student = true; nl.housing = 'dorm'; say(nl, '🎓 You start university with the orientation pack and move into a dorm.'); save(); render(); }
+      else openEvent('school');
+    };
+    const sh = $('#share'); if (sh) sh.onclick = () => share(shareText(S.life));
+    let u = null;
+    document.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { u = b.dataset.u === '1'; document.querySelectorAll('[data-u]').forEach(x => x.className = 'opt' + (x === b ? (u ? ' good' : ' bad') : '')); });
+    const fs = $('#fsend'); if (fs) fs.onclick = () => {
+      if (u === null){ toast('Pick 👍 or 👎 first'); return; }
+      S.feedback.push({topic:$('#ftopic').value, useful:u, word:($('#fword').value || '').trim().slice(0, 40), who:'player', ts:Date.now()});
+      S.life.fbDone = true; save(); toast('Thanks! Your feedback is in the Lab 🧪'); render();
+    };
+    return;
+  }
+  $('#ageup').onclick = () => { const ev = ageUp(); save(); if (!S.life.alive){ render(); window.scrollTo(0,0); return; } if (ev) openEvent(ev); else render(); };
+  document.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => { modal = {type:'sheet', name:b.dataset.sheet}; renderModal(); });
+}
+async function share(text){
+  text += ' ' + location.href.split('#')[0];
+  try { if (navigator.share){ await navigator.share({title:'Finingo', text}); return; } } catch(e){ return; }
+  try { await navigator.clipboard.writeText(text); toast('Copied: paste it to your friends'); } catch(e){ toast(text); }
 }
 
-/* ---------- Lesson engine ---------- */
-function startLesson(id){ cur = {l:LBY[id], i:0, right:0, total:0, answered:false, ok:false, sel:null, state:{}}; render(); }
-function renderLesson(){
-  const {l, i} = cur;
-  if (i >= l.steps.length) return renderLessonEnd();
-  const st = l.steps[i];
-  const prog = i / l.steps.length * 100;
-  let body = `${st.moment?`<div class="moment">${esc(st.moment)}</div>`:''}<div class="big">${st.big}</div>`;
-  let canCheck = true, checkLabel = 'Check';
-
-  if (st.type === 'story'){ body += st.html; checkLabel = 'Continue'; }
-  if (st.type === 'choice'){
-    body += st.opts.map((o, k) => {
-      let c = cur.sel === k ? 'sel' : '';
-      if (cur.answered){ if (k === st.a) c = 'good'; else if (k === cur.sel) c = 'bad'; }
-      return `<button class="opt ${c}" data-o="${k}" ${cur.answered?'disabled':''}>${o}</button>`;
-    }).join('');
-    canCheck = cur.sel !== null;
+/* ---------- Events & sheets (modal) ---------- */
+function openEvent(id){ const L = S.life; modal = {type:'event', id, result:null}; L.seen[id] = L.age; S.faced[EVBY[id].topic] = (S.faced[EVBY[id].topic] || 0) + 1; save(); render(); }
+function closeModal(){ modal = null; save(); render(); }
+function renderModal(){
+  const m = $('#modal');
+  if (!modal || !S.life || !S.life.alive || view !== 'life'){ m.innerHTML = ''; return; }
+  const L = S.life;
+  let inner = '';
+  if (modal.type === 'event'){
+    const e = EVBY[modal.id], tp = TOPICS[e.topic];
+    if (!modal.text) modal.text = e.text(L);
+    const mine = isMyTopic(e.topic);
+    inner = `<div class="evhead">Age ${L.age} · ${tp.e} ${tp.t}</div><div class="big">${e.title}</div>
+      ${mine ? `${T('vpc','Pain reliever','VPC: this situation targets one of the pains you picked.')}<span class="chip">🎯 One of your money worries</span>` : ''}
+      <p>${modal.text}</p>`;
+    if (!modal.result){
+      if (!modal.choices) modal.choices = e.choices(L);
+      inner += modal.choices.map((c, i) => { const ok = !c.ok || c.ok(L); return `<button class="opt" data-ch="${i}" ${ok?'':'disabled'}>${c.t}${c.sub ? `<span class="sub">${c.sub}</span>` : ''}${ok ? '' : '<span class="sub">Not enough money</span>'}</button>`; }).join('');
+    } else {
+      inner += `<div class="card ${modal.result.good ? 'mint' : 'coral'}" style="margin-bottom:8px"><b>${modal.result.good ? '✅ Smart money move' : '⚠️ Costly choice'}</b><br>${modal.result.r}</div>
+        <div class="lesson">💡 <b>Money lesson:</b> ${e.lesson}</div>
+        <button class="btn" id="evok">Continue</button>`;
+    }
   }
-  if (st.type === 'slider'){
-    const v = cur.state.v ?? st.start;
-    body += `<div class="guess" id="gv">${eur(v,0)}</div>
-      <input type="range" class="slider" id="sl" min="${st.min}" max="${st.max}" step="${st.step}" value="${v}" ${cur.answered?'disabled':''}>
-      <div class="row"><small class="grow">${eur(st.min,0)}</small><small>${eur(st.max,0)}</small></div>`;
-  }
-  if (st.type === 'payslip'){
-    const p = payslip(st.gross); const op = cur.state.open || {};
-    const lines = [
-      ['Gross salary', eur(p.g), '', 'The amount in your contract.'],
-      ['Sodra social insurance (12.52%)', '−'+eur(p.sodra), 'neg', 'Pension, sickness and maternity insurance. It counts toward your future pension.'],
-      ['Health insurance, PSD (6.98%)', '−'+eur(p.psd), 'neg', 'Pays for your doctor and hospital visits.'],
-      ['Tax-free amount, NPD', eur(p.npd), 'muted', `Not taxed. €747 at the minimum wage, and it shrinks as you earn more: 747 − 0.49 × (${eur(p.g,0)} − €1,153).`],
-      ['Income tax, GPM (20%)', '−'+eur(p.gpm), 'neg', `20% × (gross − NPD) = 20% × ${eur(p.g - p.npd)}.`],
-      ['Net pay to your account', eur(p.net), 'pos', 'This is what you can actually spend. Your employer also pays ~1.77% on top of your gross.'],
-    ];
-    body += `<div class="payslip">${lines.map((x, k) => `<div class="pl ${op[k]?'open':'hid'} ${k===5?'total':''}" data-pl="${k}">
-      <div><b>${x[0]}</b><span class="note">${x[3]}</span></div><span class="v ${x[2]}">${x[1]}</span></div>`).join('')}</div>
-      <p class="muted" style="margin-top:8px">${Object.keys(op).length}/6 lines opened</p>`;
-    canCheck = Object.keys(op).length === 6; checkLabel = 'Continue';
-  }
-  if (st.type === 'flags'){
-    const m = cur.state.m || {};
-    body += st.clauses.map((c, k) => {
-      let cls = m[k] ? 'mark' : '', why = '';
-      if (cur.answered){
-        if (c.bad && m[k]) cls = 'mark';
-        else if (c.bad && !m[k]) cls = 'miss';
-        else if (!c.bad && m[k]) cls = 'ok-r';
-        else cls = '';
-        why = `<span class="why">${c.bad ? (m[k] ? '🚩 Correct: ' : '⚠️ You missed this: ') : (m[k] ? '✅ This one is fine: ' : '')}${c.why}</span>`;
-      }
-      return `<button class="clause ${cls}" data-cl="${k}" ${cur.answered?'disabled':''}>${m[k]?'🚩 ':''}${c.t}${why}</button>`;
-    }).join('');
-  }
-  if (st.type === 'calc'){
-    const g = cur.state.g ?? 1300; const p = payslip(g);
-    body += `<div class="card">${T('rog','Relative advantage','Rogers: better than a course, because it uses YOUR numbers.')}
-      <label><small>My gross salary per month (€)</small></label>
-      <input class="field" id="gin" type="number" inputmode="decimal" min="0" max="20000" value="${g}">
-      <div class="kv"><span>Sodra + health (19.5%)</span><b class="neg">−${eur(p.sodra + p.psd)}</b></div>
-      <div class="kv"><span>Tax-free amount (NPD)</span><b>${eur(p.npd)}</b></div>
-      <div class="kv"><span>Income tax (20%)</span><b class="neg">−${eur(p.gpm)}</b></div>
-      <div class="kv"><span><b>Net to your account</b></span><b class="pos" style="font-size:20px">${eur(p.net)}</b></div>
-      <small class="muted">You keep ${p.g ? Math.round(p.net / p.g * 100) : 0}% of your gross. Simplified: no 2nd-pillar pension contribution, no extra reliefs.</small></div>`;
-    checkLabel = 'Continue';
-  }
-  if (st.type === 'inflation'){
-    const r = cur.state.r ?? 4, y = cur.state.y ?? 5; const v = 1000 / Math.pow(1 + r/100, y);
-    body += `<div class="card"><div class="row"><b class="grow">Inflation</b><b>${r}% / year</b></div>
-      <input type="range" class="slider" id="ir" min="0" max="20" step="1" value="${r}">
-      <div class="row"><b class="grow">Years</b><b>${y}</b></div>
-      <input type="range" class="slider" id="iy" min="1" max="20" step="1" value="${y}">
-      <p style="margin-top:10px">Your €1,000 buys what <b class="stat ${v<900?'neg':''}">${eur(v,0)}</b> buys today.</p>
-      <div class="hbar"><i style="width:${v/10}%;background:${v<700?'var(--coral)':v<900?'var(--gold)':'var(--mint)'}"></i></div>
-      <small class="muted">${r>=19?'That was Lithuania in 2022!':'Lost buying power: '+eur(1000-v,0)}</small></div>`;
-    checkLabel = 'Continue';
-  }
-  if (st.type === 'compound'){
-    const m = cur.state.m ?? 50, y = cur.state.y ?? 10, r = cur.state.r ?? 6;
-    const i = r/100/12, n = y*12; const fv = i ? m * (Math.pow(1+i, n) - 1) / i : m*n; const put = m*n;
-    body += `<div class="card"><div class="row"><b class="grow">Each month</b><b>${eur(m,0)}</b></div>
-      <input type="range" class="slider" id="cm" min="10" max="300" step="10" value="${m}">
-      <div class="row"><b class="grow">Years</b><b>${y}</b></div>
-      <input type="range" class="slider" id="cy" min="1" max="40" step="1" value="${y}">
-      <div class="row"><b class="grow">Yearly return (not guaranteed)</b><b>${r}%</b></div>
-      <input type="range" class="slider" id="cr" min="0" max="10" step="1" value="${r}">
-      <div class="kv"><span>You put in</span><b>${eur(put,0)}</b></div>
-      <div class="kv"><span>Growth</span><b class="pos">+${eur(fv-put,0)}</b></div>
-      <div class="kv"><span><b>Total</b></span><b class="stat pos">${eur(fv,0)}</b></div>
-      <div class="hbar"><i style="width:${put/fv*100}%;background:var(--violet)"></i></div><small class="muted">Purple = your money · the rest = compound growth</small></div>`;
-    checkLabel = 'Continue';
-  }
-
-  const fb = cur.answered && !['story','payslip','calc','inflation','compound'].includes(st.type)
-    ? `<div class="feedback ${cur.ok?'good':'bad'}"><h3>${cur.ok?'✅ Nice!':'💡 Not quite'}</h3><p>${st.explain || (cur.ok?'You spotted every red flag.':'Check the orange clauses above.')}</p><button class="btn ${cur.ok?'mint':'coral'}" id="cont">Continue</button></div>`
-    : `<div style="margin-top:18px"><button class="btn" id="check" ${canCheck?'':'disabled'}>${checkLabel}</button></div>`;
-
-  return `<div class="lesson">
-    <div class="lhead"><button class="x" id="quit" aria-label="Close lesson">✕</button><div class="bar"><i style="width:${prog}%"></i></div><span class="pill">⭐ ${cur.right}</span></div>
-    <div class="lbody">${body}</div>${fb}</div>`;
-}
-function bindLesson(){
-  const {l, i} = cur;
-  if (i >= l.steps.length){ bindLessonEnd(); return; }
-  const st = l.steps[i];
-  $('#quit').onclick = () => { if (confirm('Leave this lesson? Your progress in it will be lost.')){ cur = null; render(); } };
-  document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { cur.sel = +b.dataset.o; render(); });
-  const sl = $('#sl'); if (sl) sl.oninput = () => { cur.state.v = +sl.value; $('#gv').textContent = eur(sl.value, 0); };
-  document.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { cur.state.open = Object.assign({}, cur.state.open, {[b.dataset.pl]:true}); render(); });
-  document.querySelectorAll('[data-cl]').forEach(b => b.onclick = () => { const m = Object.assign({}, cur.state.m); m[b.dataset.cl] = !m[b.dataset.cl]; cur.state.m = m; render(); });
-  const gin = $('#gin'); if (gin){ gin.onchange = () => { cur.state.g = Math.min(20000, Math.max(0, +gin.value || 0)); render(); }; }
-  [['ir','r'],['iy','y'],['cm','m'],['cy','y'],['cr','r']].forEach(([id, k]) => { const e = $('#'+id); if (e) e.oninput = () => { cur.state[k] = +e.value; render(); }; });
-
-  const check = $('#check');
-  if (check) check.onclick = () => {
-    if (['story','payslip','calc','inflation','compound'].includes(st.type)){ next(); return; }
-    let ok = false;
-    if (st.type === 'choice') ok = cur.sel === st.a;
-    if (st.type === 'slider') ok = Math.abs((cur.state.v ?? st.start) - st.answer) <= st.tol;
-    if (st.type === 'flags'){ const m = cur.state.m || {}; ok = st.clauses.every((c, k) => !!m[k] === c.bad); }
-    cur.answered = true; cur.ok = ok; cur.total++; if (ok) cur.right++;
-    render();
-    if (st.type === 'slider'){ const g = $('#gv'); if (g) g.insertAdjacentHTML('afterend', `<p class="center"><b>Your guess: ${eur(cur.state.v ?? st.start,0)} · Real: ${eur(st.answer,0)}</b></p>`); }
-  };
-  const cont = $('#cont'); if (cont) cont.onclick = next;
-}
-function next(){ cur.i++; cur.answered = false; cur.ok = false; cur.sel = null; cur.state = {}; render(); window.scrollTo(0,0); }
-
-function renderLessonEnd(){
-  const {l, right, total} = cur;
-  const xp = 10 + right * 5;
-  if (!cur.awarded){ award(xp); S.done[l.id] = true; save(); cur.awarded = true; cur.xp = xp; }
-  const r = l.rogers;
-  return `<div class="lesson"><div class="lbody">
-    <div class="confetti">🎉</div>${mascot(80)}
-    <h2 class="center">${l.title}: done!</h2>
-    <p class="center"><b>${right}/${total}</b> correct · <b>+${cur.xp} XP</b> · 🔥 ${S.streak}-day streak</p>
-    <div class="card">${T('vpc','Problem–solution fit','VPC: this lesson is a pain reliever and gain creator for your profile.')}
-      <div class="kv"><span>Job</span><b>${JOBS[l.job].e} ${JOBS[l.job].t} ✔</b></div>
-      <div class="kv"><span>Pain relieved</span><b>${PAINS[l.pain].t} ✔</b></div>
-      <div class="kv"><span>Gain created</span><b>${GAINS[l.gain].t} ✔</b></div>
-      ${S.pains.includes(l.pain) ? '<span class="chip">🎯 That was one of YOUR pains</span>' : ''}</div>
-    <div class="card gold">${T('rog','Observability','Rogers: when others can SEE a result, adoption spreads.')}
-      <b>📣 Share your win</b><p style="margin:6px 0 10px"><small>"${esc(l.share)}"</small></p>
-      <button class="btn gold small" id="share">Share result card</button></div>
-    <div class="card">${T('lab','Measure: user test','Rapid prototyping: every lesson collects feedback that goes to the Lab.')}
-      <b>Was this lesson useful?</b>
-      <div class="row" style="margin:10px 0"><button class="opt" style="margin:0;text-align:center" data-u="1">👍 Yes</button><button class="opt" style="margin:0;text-align:center" data-u="0">👎 No</button></div>
-      <input class="field" id="word" maxlength="40" placeholder="One word to describe it (optional)">
-      <small class="muted">Saved on this device and shown in the Lab.</small></div>
-    <button class="btn" id="done">Back to my path</button>
-  </div></div>`;
-}
-function bindLessonEnd(){
-  let u = null;
-  document.querySelectorAll('[data-u]').forEach(b => b.onclick = () => {
-    u = b.dataset.u === '1';
-    document.querySelectorAll('[data-u]').forEach(x => x.className = 'opt' + (x === b ? (u ? ' good' : ' bad') : ''));
+  if (modal.type === 'sheet') inner = sheet(modal.name, L);
+  m.innerHTML = `<div class="overlay" id="ov"><div class="sheet">${inner}</div></div>`;
+  $('#ov').onclick = ev => { if (ev.target.id === 'ov' && (modal.type === 'sheet' || modal.result)) closeModal(); };
+  document.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => {
+    const c = modal.choices[+b.dataset.ch];
+    const res = c.go(L);
+    L.happy = clamp(L.happy); L.health = clamp(L.health); L.iq = clamp(L.iq + (res.good ? 2 : 0));
+    const label = c.t.replace(/^\S+\s/, '');
+    L.decisions.push({age:L.age, ev:modal.id, choice:label, good:res.good});
+    say(L, `${res.good ? '✅' : '⚠️'} ${EVBY[modal.id].title} → ${label}`);
+    modal.result = res; save(); renderModal(); render();
   });
-  $('#share').onclick = async () => {
-    const text = cur.l.share + ' ' + location.href.split('#')[0];
-    try { if (navigator.share){ await navigator.share({title:'Finingo', text}); return; } } catch(e){ return; }
-    try { await navigator.clipboard.writeText(text); toast('Copied: paste it to your friends'); } catch(e){ toast(text); }
+  const ok = $('#evok'); if (ok) ok.onclick = () => { const L2 = S.life; if (L2.pending === 'firstjob' && L2.age === 18 && !L2.gapYear){ L2.pending = null; modal = null; openEvent('firstjob'); return; } closeModal(); };
+  bindSheet(L);
+}
+function sheet(name, L){
+  const close = `<button class="btn ghost" id="shclose" style="margin-top:12px">Close</button>`;
+  if (name === 'job'){
+    if (!L._offers || L._offersAge !== L.age){ L._offers = L.retired ? [] : jobOffers(L); L._offersAge = L.age; }
+    const offers = L._offers;
+    return `<div class="big">💼 Job</div>
+      ${L.job ? `<b>${esc(L.job.title)}</b>${payslipHTML(L, L.job.gross, L.pillar)}
+        <div class="row"><button class="btn small grow" id="raise" ${L.raiseYear===L.age?'disabled':''}>🤝 Ask for a raise</button><button class="btn coral small" id="quit">Quit</button></div>`
+        : L.retired ? '<p>You are retired. Enjoy it! 🏖️</p>' : '<p class="muted">No job right now.</p>'}
+      ${!L.retired ? `<h3 style="margin-top:14px">Job ads${L.student ? ' (part-time)' : ''}</h3>
+        ${offers.map((o, i) => `<button class="opt" data-take="${i}">${esc(o.title)}<span class="sub">${eur(o.gross)} gross → ${eur(payslipL(L, o.gross).net)} net a month</span></button>`).join('')}
+        <small class="muted">New ads appear every year.</small>` : ''}${close}`;
+  }
+  if (name === 'money'){
+    const row = (k, label, sub, a, b) => `<div class="acct"><div class="row"><div class="grow"><b>${label}</b><br><small>${sub}</small></div><b>${eur(L[k])}</b></div>
+      <div class="row" style="margin-top:8px"><button class="btn small grow" data-mv="${k}:in">${a}</button><button class="btn ghost small grow" data-mv="${k}:out">${b}</button></div></div>`;
+    return `<div class="big">💶 Money</div><p>Cash: <b>${eur(L.cash)}</b></p>
+      <div class="amt">${[100, 500, 1000, 5000].map(v => `<button class="${amt===v?'on':''}" data-amt="${v}">${eur(v)}</button>`).join('')}<button class="${amt==='all'?'on':''}" data-amt="all">All</button></div>
+      ${row('savings','🏦 Savings account', `${(L.depRate*100).toFixed(1)}% interest a year · safe, but may not beat inflation`, 'Deposit', 'Withdraw')}
+      ${row('invest','📈 Index fund', 'Thousands of companies · ~6.5% a year on average in this game, can fall 20%+ in a bad year', 'Buy', 'Sell')}
+      ${row('crypto','🪙 Crypto', 'Wild swings: can double or lose 80% in a year', 'Buy', 'Sell')}
+      ${L.debts.length ? `<h3>💳 Debts</h3>${L.debts.map((d, i) => `<div class="acct"><div class="row"><div class="grow"><b>${esc(d.name)}</b><br><small>${(d.rate*100).toFixed(0)}% a year · ${d.minPct ? 'minimum 3%' : eur(d.pay) + '/month'}</small></div><b class="neg">${eur(d.bal)}</b></div>
+        <button class="btn mint small" style="margin-top:8px" data-pay="${i}">Pay off with cash</button></div>`).join('')}
+        <div class="lesson">💡 Pay the highest interest rate first: paying off a 20% debt is a guaranteed 20% return.</div>` : ''}
+      ${L.pension ? `<div class="acct"><b>🧓 Pension fund</b> ${eur(L.pension)}<br><small>Locked until retirement</small></div>` : ''}${close}`;
+  }
+  if (name === 'home'){
+    const base = CITIES[L.city] * L.price;
+    const opts = [
+      ['parents','🏡 Live with my parents', `~${eur(120 * L.price)}/month for food`, L.age < 32 && !L.student],
+      ['room','🛏️ Rent a room in a shared flat', `${eur(base * 0.55)}/month + living costs · pay rent + a deposit now`, !L.student],
+      ['flat','🏠 Rent a 1-room flat', `${eur(base)}/month + living costs · pay rent + a deposit now`, !L.student],
+    ];
+    return `<div class="big">🏠 Home</div><p>Now: <b>${housingLabel(L)}</b>${L.rent && (L.housing==='flat'||L.housing==='room') ? ` · ${eur(L.rent)}/month` : ''}</p>
+      ${L.housing === 'own' ? '<p class="muted">You own your flat. Your mortgage is in Money → Debts.</p>' : L.student ? '<p class="muted">You live in a dorm while you study.</p>' :
+        opts.filter(o => o[3] && o[0] !== L.housing).map(o => `<button class="opt" data-home="${o[0]}">${o[1]}<span class="sub">${o[2]}</span></button>`).join('')}
+      <div class="lesson">💡 A common rule of thumb: keep rent below about 30–40% of your net income.</div>${close}`;
+  }
+  if (name === 'act'){
+    return `<div class="big">🎯 Activities</div>
+      <button class="opt" data-act="course" ${L.courseYear===L.age?'disabled':''}>📚 Take a personal-finance course<span class="sub">${eur(80 * L.price)} · +10 Money IQ · once a year</span></button>
+      <button class="opt" data-act="gym">${L.gym ? '🛑 Cancel gym membership' : '🏋️ Join a gym'}<span class="sub">${eur(30 * L.price)}/month · better health every year</span></button>
+      <button class="opt" data-act="doctor" ${L.docYear===L.age?'disabled':''}>🩺 See a doctor<span class="sub">Covered by health insurance (PSD) · +8 health · once a year</span></button>
+      <button class="opt" data-act="holiday">🌴 Go on holiday<span class="sub">${eur(700 * L.price)} · +12 happiness</span></button>
+      <button class="opt" data-act="party">🎉 Party with friends<span class="sub">${eur(80 * L.price)} · +4 happiness</span></button>${close}`;
+  }
+  return close;
+}
+function bindSheet(L){
+  const c = $('#shclose'); if (c) c.onclick = closeModal;
+  document.querySelectorAll('[data-amt]').forEach(b => b.onclick = () => { amt = b.dataset.amt === 'all' ? 'all' : +b.dataset.amt; renderModal(); });
+  document.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
+    const [k, dir] = b.dataset.mv.split(':');
+    const src = Math.max(0, dir === 'in' ? L.cash : L[k]);
+    const a = amt === 'all' ? src : Math.min(amt, src);
+    if (a <= 0){ toast('Not enough money'); return; }
+    if (dir === 'in'){ L.cash -= a; L[k] += a; } else { L[k] -= a; L.cash += a; }
+    toast(`${dir === 'in' ? 'Moved' : 'Took out'} ${eur(a)}`);
+    save(); render();
+  });
+  document.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.pay, d = L.debts[i]; const a = Math.min(d.bal, Math.max(0, L.cash), amt === 'all' ? Infinity : amt);
+    if (a <= 0){ toast('No cash'); return; }
+    d.bal -= a; L.cash -= a; if (d.bal < 1){ L.debts.splice(i, 1); say(L, `🎉 Paid off: ${d.name}.`); L.iq = clamp(L.iq + 3); }
+    toast(`Paid ${eur(a)}`); save(); render();
+  });
+  document.querySelectorAll('[data-take]').forEach(b => b.onclick = () => {
+    const o = L._offers[+b.dataset.take]; L.job = {title:o.title, gross:o.gross}; L.unemployed = 0; if (L.pending === 'rehire') L.pending = null;
+    L._offers = null; say(L, `💼 New job: ${o.title}, ${eur(o.gross)} gross.`); toast('You got the job!'); save(); render();
+  });
+  const r = $('#raise'); if (r) r.onclick = () => {
+    L.raiseYear = L.age; const ok = chance(0.2 + L.iq / 200);
+    if (ok){ L.job.gross = Math.round(L.job.gross * 1.08); say(L, `🤝 You asked for a raise and got +8%: ${eur(L.job.gross)} gross.`); toast('Raise approved! +8%'); }
+    else { say(L, '🤝 You asked for a raise. Not this year.'); toast('Not this year'); }
+    save(); render();
   };
-  $('#done').onclick = () => {
-    if (u !== null){ S.feedback.push({lesson:cur.l.id, useful:u, word:($('#word').value||'').trim().slice(0,40), who:'in-app user', ts:Date.now()}); save(); toast('Thanks! Your feedback is in the Lab 🧪'); }
-    cur = null; view = 'path'; render();
-  };
+  const q = $('#quit'); if (q) q.onclick = () => { if (confirm('Quit your job?')){ say(L, `🚪 You quit your job as ${L.job.title}.`); L.job = null; save(); render(); } };
+  document.querySelectorAll('[data-home]').forEach(b => b.onclick = () => {
+    const h = b.dataset.home, base = CITIES[L.city] * L.price;
+    if (h === 'parents'){ L.housing = 'parents'; L.rent = 0; L.rentTrap = false; say(L, '🏡 You moved back in with your parents.'); }
+    else { const rent = Math.round((h === 'room' ? base * 0.55 : base) / 10) * 10; if (L.cash < rent * 2){ toast('You need rent + a deposit in cash'); return; }
+      L.cash -= rent * 2; L.housing = h; L.rent = rent; L.rentTrap = false; L.happy = clamp(L.happy + 5); say(L, `🏠 You moved into a ${h === 'room' ? 'room' : '1-room flat'} for ${eur(rent)}/month.`); }
+    save(); closeModal();
+  });
+  document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+    const a = b.dataset.act;
+    const cost = ({course:80, holiday:700, party:80}[a] || 0) * L.price;
+    if (cost && L.cash < cost){ toast('Not enough cash'); return; }
+    L.cash -= cost;
+    if (a === 'course'){ L.iq = clamp(L.iq + 10); L.courseYear = L.age; say(L, '📚 You took a personal-finance course. +10 Money IQ.'); }
+    if (a === 'gym'){ L.gym = !L.gym; say(L, L.gym ? '🏋️ You joined a gym.' : '🛑 You cancelled your gym membership.'); }
+    if (a === 'doctor'){ L.health = clamp(L.health + 8); L.docYear = L.age; say(L, '🩺 Check-up done. Covered by health insurance.'); }
+    if (a === 'holiday'){ L.happy = clamp(L.happy + 12); say(L, '🌴 You went on holiday.'); }
+    if (a === 'party'){ L.happy = clamp(L.happy + 4); say(L, '🎉 Great party.'); }
+    toast('Done'); save(); render();
+  });
 }
 
 /* ---------- My canvas (Value Proposition Canvas) ---------- */
 function renderCanvas(){
   const pains = S.pains, gains = S.gains;
-  const covered = pains.filter(p => painLesson(p) && S.done[painLesson(p).id]);
-  const exists = pains.filter(p => painLesson(p));
-  const gaps = pains.filter(p => !painLesson(p));
+  const faced = p => PAINS[p].topic && S.faced[PAINS[p].topic];
+  const covered = pains.filter(faced), gaps = pains.filter(p => !PAINS[p].topic);
   const fit = pains.length ? Math.round(covered.length / pains.length * 100) : 0;
-  const gainLessons = g => L.filter(l => l.gain === g);
   return `
   <h2>My Value Proposition Canvas</h2>
-  <p class="muted">Left: you (customer profile). Right: Finingo (value map). They fit when every pain has a pain reliever.</p>
-  <div class="card violet">${T('vpc','Fit score','VPC: problem–solution fit = how many of your pains are relieved.')}
-    <div class="row"><div class="grow"><b>Fit: ${covered.length} of ${pains.length} pains relieved</b><br><small>${exists.length - covered.length} more reliever${exists.length - covered.length === 1 ? '' : 's'} waiting on your path · ${gaps.length} gap${gaps.length===1?'':'s'}</small></div><div class="stat">${fit}%</div></div>
+  <p class="muted">Left: you (customer profile). Right: Finingo (value map). They fit when every pain has a pain reliever you have actually faced in a life.</p>
+  <div class="card violet">${T('vpc','Fit score','VPC: problem–solution fit = how many of your pains have been relieved.')}
+    <div class="row"><div class="grow"><b>Fit: ${covered.length} of ${pains.length} pains relieved</b><br><small>${pains.length - covered.length - gaps.length} will come up in your next lives · ${gaps.length} gap${gaps.length===1?'':'s'}</small></div><div class="stat">${fit}%</div></div>
     <div class="hbar" style="background:rgba(255,255,255,.25)"><i style="width:${fit}%;background:var(--gold)"></i></div></div>
   <div class="vpc">
     <div class="vpcbox circle">${T('vpc','Customer profile')}
@@ -762,29 +968,37 @@ function renderCanvas(){
     </div>
     <div class="vpcbox square">${T('vpc','Value map')}
       <h3>⬜ Finingo: value map</h3>
-      <h4>Products and services</h4><ul><li>📱 6 life-moment lessons · 🧮 own-salary calculator · 📅 payday reminder</li></ul>
+      <h4>Products and services</h4><ul><li>🧬 A life simulator with ${EVENTS.length} real money decisions · 🧾 real Lithuanian payslips · 📈 savings, funds, debts and inflation</li></ul>
       <h4>Pain relievers</h4><ul>${pains.map(p => {
-        const l = painLesson(p);
-        if (!l) return `<li>⚠️ <span><b>No pain reliever yet</b> for "${PAINS[p].t}".<br><small>→ Added to the Lab backlog as the next lesson to build.</small></span></li>`;
-        return `<li>${S.done[l.id] ? '✅' : '⭕'} <span>${l.e} <b>${l.title}</b><br><small>relieves: ${PAINS[p].t}${S.done[l.id] ? '' : ' · <a href="#" data-go="'+l.id+'">start it</a>'}</small></span></li>`;
+        const t = PAINS[p].topic;
+        if (!t) return `<li>⚠️ <span><b>No pain reliever yet</b> for "${PAINS[p].t}".<br><small>→ Added to the Lab backlog as the next thing to build.</small></span></li>`;
+        const n = EVENTS.filter(e => e.topic === t).length;
+        return `<li>${S.faced[t] ? '✅' : '⭕'} <span>${TOPICS[t].e} <b>${TOPICS[t].t}</b>: ${n} life event${n>1?'s':''}<br><small>relieves: ${PAINS[p].t}${S.faced[t] ? ` · faced ${S.faced[t]}×` : ' · not faced yet'}</small></span></li>`;
       }).join('') || '<li class="muted">Pick pains to see relievers</li>'}</ul>
-      <h4>Gain creators</h4><ul>${gains.map(g => {
-        const ls = gainLessons(g); const ok = ls.some(l => S.done[l.id]);
-        return `<li>${ok ? '✅' : '⭕'} <span>${GAINS[g].t}<br><small>by: ${ls.map(l => l.title).join(', ')}</small></span></li>`;
-      }).join('')}</ul>
+      <h4>Gain creators</h4><ul>${gains.map(g => { const ok = GAINS[g].topics.some(t => S.faced[t]); return `<li>${ok ? '✅' : '⭕'} <span>${GAINS[g].t}<br><small>by: ${GAINS[g].topics.map(t => TOPICS[t].t).join(', ')}</small></span></li>`; }).join('')}</ul>
     </div>
   </div>
   <button class="btn ghost" id="redo" style="margin-top:14px">✏️ Change my jobs, pains and gains</button>`;
 }
 function bindCanvas(){
   $('#redo').onclick = () => { obTmp = {job:S.job, pains:[...S.pains], gains:[...S.gains], adopter:S.adopter}; S.onboarded = false; ob = 1; render(); };
-  document.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); startLesson(a.dataset.go); });
 }
 
 /* ---------- Lab (rapid prototyping + Rogers) ---------- */
 const CHANGELOG = [
-  {v:'v1.0', d:'9 Dec 2026', t:'First version built in class: 6 life-moment lessons, a personal canvas, the Lab and a segment switch.'},
+  {v:'v2.0', d:'9 Dec 2026', t:'Remade as a life simulator: start at 18, make real money decisions every year, die and start over. Why: short lessons still felt like school; a game where you see the consequences is easier to try again and more fun to share (Rogers: trialability, observability).'},
+  {v:'v1.0', d:'9 Dec 2026', t:'First version: 6 short life-moment lessons, a personal canvas, the Lab and a segment switch.'},
 ];
+const rogScore = r => ((r.adv + r.comp + (6 - r.cplx) + r.trial + r.obs) / 25 * 100) | 0;
+function rogWarnings(r){
+  const w = [];
+  if (r.cplx >= 4) w.push('Too complex to be adopted: split it into smaller, simpler decisions.');
+  if (r.obs <= 2) w.push('Low observability: show the result in the shareable life story.');
+  if (r.adv <= 3) w.push('Weak relative advantage: show the player\'s own numbers, not just examples.');
+  if (r.comp <= 2) w.push('Low compatibility: tie it to a real moment (payday, first rent).');
+  return w;
+}
+function labStats(t){ const f = S.feedback.filter(x => !t || x.topic === t); const up = f.filter(x => x.useful).length; return {n:f.length, up, pct:f.length ? Math.round(up / f.length * 100) : 0}; }
 function decision(s){
   if (s.n < 3) return {t:'Need ≥3 tests', c:'var(--muted)', e:'⏳'};
   if (s.pct >= 70) return {t:'Keep', c:'#087F5B', e:'✅'};
@@ -792,9 +1006,7 @@ function decision(s){
   return {t:'Kill or rethink', c:'#C92A2A', e:'🛑'};
 }
 function sCurve(){
-  // Rogers adoption bell curve with the user's category highlighted
-  const cats = ['innovator','early','earlymaj','latemaj','laggard'];
-  const xs = [0, 6, 22, 50, 78, 100];
+  const cats = ['innovator','early','earlymaj','latemaj','laggard'], xs = [0, 6, 22, 50, 78, 100];
   const curve = Array.from({length:61}, (_, k) => { const x = k/60*100; const y = Math.exp(-Math.pow((x-50)/19, 2)/2); return `${x*3},${110 - y*90}`; }).join(' ');
   return `<svg viewBox="0 0 300 140" width="100%" style="display:block">
     ${cats.map((c, k) => `<rect x="${xs[k]*3}" y="10" width="${(xs[k+1]-xs[k])*3}" height="100" fill="${S.adopter===c?'#EDE9FF':'transparent'}"/>`).join('')}
@@ -805,67 +1017,60 @@ function sCurve(){
   </svg>`;
 }
 function renderLab(){
-  const gaps = S.pains.filter(p => !painLesson(p));
-  const allGaps = Object.keys(PAINS).filter(p => !painLesson(p));
+  const allGaps = Object.keys(PAINS).filter(p => !PAINS[p].topic);
+  const all = labStats(), dAll = decision(all);
   const recent = S.feedback.slice(-6).reverse();
+  const col = p => p >= 70 ? 'var(--mint)' : p >= 40 ? 'var(--gold)' : 'var(--coral)';
   return `
   <h2>🧪 The Lab</h2>
   <p class="muted">How we build Finingo: hypothesis → test with real users → decide. Results from this device.</p>
-
-  <div class="card">${T('lab','Build → Measure → Learn','Rapid prototyping: each lesson is a testable hypothesis with a success rule.')}
-    <h3>Hypotheses and results</h3><small class="muted">Success rule: ≥70% of testers say 👍 useful.</small>
-    ${L.map(l => { const s = labStats(l.id), d = decision(s); return `
-      <div style="padding:10px 0;border-bottom:1px solid var(--line)">
-        <div class="row"><b class="grow">${l.e} ${l.title}</b><b style="color:${d.c}">${d.e} ${d.t}</b></div>
-        <small class="muted">${l.hyp}</small>
-        <div class="row"><div class="hbar grow"><i style="width:${s.pct}%;background:${s.pct>=70?'var(--mint)':s.pct>=40?'var(--gold)':'var(--coral)'}"></i></div><small><b>${s.pct}%</b> of ${s.n}</small></div>
+  <div class="card">${T('lab','Build → Measure → Learn','Rapid prototyping: each part of the game is a testable hypothesis with a success rule.')}
+    <h3>Main hypothesis</h3>
+    <p><small>If young people live one Finingo life, at least 70% will say it was useful for learning about money.</small></p>
+    <div class="row"><div class="hbar grow"><i style="width:${all.pct}%;background:${col(all.pct)}"></i></div><small><b>${all.pct}%</b> of ${all.n}</small><b style="color:${dAll.c};font-size:14px">${dAll.e} ${dAll.t}</b></div>
+    <h3 style="margin-top:14px">Per money topic</h3><small class="muted">"Which decision taught you the most?" Success rule: ≥70% 👍.</small>
+    ${Object.entries(TOPICS).map(([k, t]) => { const s = labStats(k), d = decision(s); return `
+      <div style="padding:8px 0;border-bottom:1px solid var(--line)">
+        <div class="row"><b class="grow">${t.e} ${t.t}</b><b style="color:${d.c};font-size:14px">${d.e} ${d.t}</b></div>
+        <div class="row"><div class="hbar grow"><i style="width:${s.pct}%;background:${col(s.pct)}"></i></div><small><b>${s.pct}%</b> of ${s.n}</small></div>
       </div>`; }).join('')}
   </div>
-
   <div class="card">${T('lab','Testing with real users','Record a classmate test right here.')}
     <h3>➕ Record a user test</h3>
-    <select class="field" id="tl">${L.map(l => `<option value="${l.id}">${l.e} ${l.title}</option>`).join('')}</select>
+    <select class="field" id="tl">${Object.entries(TOPICS).map(([k, t]) => `<option value="${k}">${t.e} ${t.t}</option>`).join('')}</select>
     <input class="field" id="tw" maxlength="40" placeholder="Tester, e.g. 'student, 20–24' (no names)">
     <input class="field" id="tword" maxlength="40" placeholder="Their one word, e.g. 'eye-opening'">
     <div class="row"><button class="btn mint small grow" id="tup">👍 Useful</button><button class="btn coral small grow" id="tdown">👎 Not useful</button></div>
-    ${recent.length ? `<h4 style="margin:14px 0 4px">Latest feedback</h4>${recent.map(f => `<div class="kv"><small>${LBY[f.lesson]?.e} ${esc(f.who)}${f.word?` · "${esc(f.word)}"`:''}</small><b>${f.useful?'👍':'👎'}</b></div>`).join('')}` : ''}
+    ${recent.length ? `<h4 style="margin:14px 0 4px">Latest feedback</h4>${recent.map(f => `<div class="kv"><small>${TOPICS[f.topic]?.e || ''} ${esc(f.who)}${f.word ? ` · "${esc(f.word)}"` : ''}</small><b>${f.useful ? '👍' : '👎'}</b></div>`).join('')}` : ''}
   </div>
-
-  <div class="card">${T('rog','Five attributes of an innovation','Rogers: relative advantage, compatibility, complexity, trialability, observability. Our rating of each lesson, 1–5.')}
+  <div class="card">${T('rog','Five attributes of an innovation','Rogers: relative advantage, compatibility, complexity, trialability, observability.')}
     <h3>Will the habit be adopted? (Rogers)</h3>
-    <small class="muted">Our team's rating of each lesson, 1–5. Complexity: lower is better.</small>
-    <table class="rog"><tr><th>Lesson</th><th title="Relative advantage">Adv</th><th title="Compatibility">Comp</th><th title="Complexity (lower is better)">Cplx</th><th title="Trialability">Trial</th><th title="Observability">Obs</th><th>Score</th></tr>
-    ${L.map(l => { const r = l.rogers; const dc = v => `<span class="dot d${v}">${v}</span>`; return `<tr><td>${l.e} ${l.title}</td><td>${dc(r.adv)}</td><td>${dc(r.comp)}</td><td><span class="dot d${6-r.cplx}">${r.cplx}</span></td><td>${dc(r.trial)}</td><td>${dc(r.obs)}</td><td><b>${rogScore(r)}</b></td></tr>`; }).join('')}
+    <small class="muted">Our team's rating of each topic in the game, 1–5. Complexity: lower is better.</small>
+    <table class="rog"><tr><th>Topic</th><th title="Relative advantage">Adv</th><th title="Compatibility">Comp</th><th title="Complexity (lower is better)">Cplx</th><th title="Trialability">Trial</th><th title="Observability">Obs</th><th>Score</th></tr>
+    ${Object.values(TOPICS).map(t => { const r = t.rogers, dc = v => `<span class="dot d${v}">${v}</span>`; return `<tr><td>${t.e} ${t.t}</td><td>${dc(r.adv)}</td><td>${dc(r.comp)}</td><td><span class="dot d${6-r.cplx}">${r.cplx}</span></td><td>${dc(r.trial)}</td><td>${dc(r.obs)}</td><td><b>${rogScore(r)}</b></td></tr>`; }).join('')}
     </table>
-    ${L.map(l => rogWarnings(l.rogers).map(w => `<div class="fact" style="border-color:var(--orange);background:var(--orange2)">⚠️ <b>${l.title}:</b> ${w}</div>`).join('')).join('')}
+    ${Object.values(TOPICS).map(t => rogWarnings(t.rogers).map(w => `<div class="fact" style="border-color:var(--orange);background:var(--orange2)">⚠️ <b>${t.t}:</b> ${w}</div>`).join('')).join('')}
   </div>
-
   <div class="card">${T('rog','Adopter categories')}
     <h3>Where you are on the adoption curve</h3>${sCurve()}
     <small class="muted">You are: <b>${ADOPTERS[S.adopter]?.t || '–'}</b> (${ADOPTERS[S.adopter]?.pct || 0}% of people). Finingo changes its nudges to match.</small></div>
-
   <div class="card">${T('vpc','Gaps → backlog','VPC: pains with no pain reliever become the next things to build.')}
-    <h3>📋 Backlog: next lessons to build</h3>
-    ${allGaps.map(p => `<div class="kv"><span>${PAINS[p].t}</span><b>${gaps.includes(p) ? '🎯 your pain' : ''}</b></div>`).join('')}
-    <small class="muted">These come from pains on the canvas that have no pain reliever yet.</small></div>
-
+    <h3>📋 Backlog: next things to build</h3>
+    ${allGaps.map(p => `<div class="kv"><span>${PAINS[p].t}</span><b>${S.pains.includes(p) ? '🎯 your pain' : ''}</b></div>`).join('')}
+    <small class="muted">These come from pains on the canvas that no life event relieves yet.</small></div>
   <div class="card">${T('lab','Version history')}
     <h3>🕒 What we changed and why</h3>
     ${CHANGELOG.map(c => `<div class="kv"><span><b>${c.v}</b> · <small>${c.d}</small><br><small>${c.t}</small></span></div>`).join('')}</div>
-
   <div class="row wrapr"><button class="btn ghost small" id="export">📋 Copy test results</button><button class="btn ghost small" id="reset">↺ Reset app</button></div>`;
 }
 function bindLab(){
-  const add = u => {
-    S.feedback.push({lesson:$('#tl').value, useful:u, word:$('#tword').value.trim().slice(0,40), who:$('#tw').value.trim().slice(0,40) || 'class tester', ts:Date.now()});
-    save(); toast('Test recorded'); render();
-  };
+  const add = u => { S.feedback.push({topic:$('#tl').value, useful:u, word:$('#tword').value.trim().slice(0, 40), who:$('#tw').value.trim().slice(0, 40) || 'class tester', ts:Date.now()}); save(); toast('Test recorded'); render(); };
   $('#tup').onclick = () => add(true); $('#tdown').onclick = () => add(false);
   $('#export').onclick = async () => {
-    const rows = ['lesson,useful,word,tester,time', ...S.feedback.map(f => [f.lesson, f.useful?'yes':'no', `"${(f.word||'').replace(/"/g,'')}"`, `"${(f.who||'').replace(/"/g,'')}"`, new Date(f.ts).toISOString()].join(','))].join('\n');
+    const rows = ['topic,useful,word,tester,time', ...S.feedback.map(f => [f.topic, f.useful ? 'yes' : 'no', `"${(f.word || '').replace(/"/g, '')}"`, `"${(f.who || '').replace(/"/g, '')}"`, new Date(f.ts).toISOString()].join(','))].join('\n');
     try { await navigator.clipboard.writeText(rows); toast('Results copied as CSV'); } catch(e){ toast('Copy failed'); }
   };
-  $('#reset').onclick = () => { if (confirm('Delete all progress and test results on this device?')){ localStorage.removeItem(KEY); S = Object.assign({}, DEF); obTmp = {job:null, pains:[], gains:[], adopter:null}; ob = 0; render(); } };
+  $('#reset').onclick = () => { if (confirm('Delete all lives, progress and test results on this device?')){ localStorage.removeItem(KEY); S = Object.assign({}, DEF); obTmp = {job:null, pains:[], gains:[], adopter:null}; ob = 0; modal = null; render(); } };
 }
 
 /* ---------- Who pays (customer segments) ---------- */
@@ -873,14 +1078,14 @@ function renderSegments(){
   const s = SEGMENTS[S.segment];
   return `
   <h2>🏷️ Who uses it, who pays?</h2>
-  <p class="muted">The user is not always the customer. Switch the segment and watch the app change.</p>
+  <p class="muted">The user is not always the customer. Switch the segment and your next life changes.</p>
   ${T('seg','Segment switch','Customer segments: different payers need different value propositions.')}
   <div class="seg">${Object.entries(SEGMENTS).map(([k,v]) => `<button data-seg="${k}" class="${S.segment===k?'on':''}">${v.e}<br>${v.t}</button>`).join('')}</div>
   <div class="card">
-    <div class="kv"><span>👤 User</span><b>${s.user}</b></div>
-    <div class="kv"><span>💶 Customer (who pays)</span><b>${s.payer}</b></div>
-    <div class="kv"><span>🏷️ Price</span><b>${s.price}</b></div>
-    <div class="kv"><span>📣 Channel</span><b>${s.channel}</b></div>
+    <div class="kv"><span>👤 User</span><b style="text-align:right">${s.user}</b></div>
+    <div class="kv"><span>💶 Customer (who pays)</span><b style="text-align:right">${s.payer}</b></div>
+    <div class="kv"><span>🏷️ Price</span><b style="text-align:right">${s.price}</b></div>
+    <div class="kv"><span>📣 Channel</span><b style="text-align:right">${s.channel}</b></div>
   </div>
   <div class="card">${T('vpc','This segment\'s own profile','VPC: each segment has its own jobs, pains and gains.')}
     <h3>${s.e} ${s.t}: customer profile</h3>
@@ -888,15 +1093,15 @@ function renderSegments(){
     <h4 class="muted" style="margin:8px 0 2px">Pains</h4>${s.pains.map(x => `<div>😟 ${x}</div>`).join('')}
     <h4 class="muted" style="margin:8px 0 2px">Gains</h4>${s.gains.map(x => `<div>✨ ${x}</div>`).join('')}
   </div>
-  <div class="card sky"><b>What changes in the app:</b><br>${s.change}<br><button class="btn small" id="seepath" style="margin-top:10px">See the path →</button></div>
+  <div class="card sky"><b>What changes in the game:</b><br>${s.change}<br><button class="btn small" id="seepath" style="margin-top:10px">Go to my life →</button></div>
   <div class="fact">Prices are hypotheses to test, not real offers. Next test: show the university and employer versions to 3 people from each and ask "would you pay?".</div>`;
 }
 function bindSegments(){
   document.querySelectorAll('[data-seg]').forEach(b => b.onclick = () => { S.segment = b.dataset.seg; save(); render(); });
-  $('#seepath').onclick = () => { view = 'path'; render(); };
+  $('#seepath').onclick = () => { view = 'life'; render(); };
 }
 
-document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { view = b.dataset.v; render(); });
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { view = b.dataset.v; modal = null; render(); window.scrollTo(0,0); });
 render();
 </script>
 </body>

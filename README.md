@@ -12,18 +12,11 @@ They start working, renting and investing without the money basics (payslips and
 Only 18% of EU adults have a high level of financial literacy, and young people are among the groups that score lowest (Flash Eurobarometer 525, European Commission, 2023).
 
 ## What the app does
-- **Main feature:** a path of 2-minute *life moments* instead of boring topics: your first payslip, your first flat, "pay later" at checkout, €1,000 under the mattress, the credit card trap, and "TikTok says it will 10×". Each one is an interactive simulation with real numbers (Lithuania 2026 tax rules, simplified), with XP and a streak.
-- **Second feature:** an own-salary calculator (gross → net), inflation and compound-interest sliders, and a payday reminder.
-
-## Course theory inside the app
-| Model | Where the user sees it |
-|---|---|
-| **Value Proposition Canvas** | Onboarding collects the user's job, pains and gains, and the path reorders itself by those pains. **My canvas** shows the customer profile next to Finingo's value map, with a fit score; a pain with no lesson gives the warning "No pain reliever yet" and goes to the backlog. Every lesson ends with a Job ✔ · Pain relieved ✔ · Gain created ✔ card. |
-| **Customer segments** | **Who pays** switches between Student, University and Employer. It shows the user vs the paying customer, a price hypothesis and each segment's own jobs, pains and gains, and **changes the path** (an employer onboarding pack starts with the payslip; a university pack starts with the first flat). |
-| **Rogers: diffusion of innovations** | The adopter category (innovator → laggard) comes from onboarding, is shown on the adoption curve, and changes the nudges on the path. The five attributes appear in the app: trialability (no sign-up), relative advantage (your own salary), compatibility (payday reminder), observability (share result card), and a 1–5 rating table per lesson with warnings such as "Too complex to be adopted: split it". |
-| **Rapid prototyping and testing** | **Lab**: one hypothesis per lesson with a success rule (≥70% 👍), live results from in-app feedback and recorded classmate tests, an automatic Keep / Change / Kill decision, and a version history. |
-
-Press **🔍 Theory** at the top: every part of the screen is then labelled with the course model behind it.
+**Finingo is a money life simulator.** You get a random person (name, city, family background) and start at 18 in Lithuania. Press **+ Age 1 year** and life happens: every year brings a real financial decision, such as study or work, the first job offer and payslip, a rental contract with red flags, "pay later" at checkout, a TikTok coin tip, a credit card, a quick loan, an inflation shock, a broken laptop, a scam SMS, a pension fund, a mortgage, a car lease and layoffs.
+- **Stats you can see all the time:** age, cash, savings, investments, debt, home, net worth, monthly money in and out, happiness, health, Money IQ and inflation.
+- **You control your money:** a Job panel (payslip line by line, job ads, ask for a raise), a Money panel (savings account, index fund, crypto, pay off debts), Home (parents, room, flat, mortgage) and Activities.
+- **Every decision is explained:** a ✅ smart move or ⚠️ costly choice, plus a 💡 money lesson with the real numbers.
+- **You die and start over:** the death screen shows net worth in today's euros, a net-worth chart, taxes paid, interest paid vs earned, and every decision with its lesson. Each life is different (random person, city, events, markets), and past lives are listed so you can try to beat them.
 
 ## Built with
 Claude Code (AI coding agent) · plain HTML, CSS and JavaScript in one file · GitHub Pages. No API keys, no accounts, no database: progress and test results are saved in the browser (localStorage).
