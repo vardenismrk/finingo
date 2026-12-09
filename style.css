@@ -154,3 +154,16 @@ table.rog th:first-child,table.rog td:first-child{text-align:left}
 .streak{display:inline-flex;gap:3px}
 .streak i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
 .streak i.on{background:var(--orange)}
+
+/* contracts: find the mistakes */
+.contract{background:#FFFDF7;border:1px solid #E6DCC3;border-radius:10px;padding:14px 12px;font-family:Georgia,'Times New Roman',serif;box-shadow:inset 0 0 0 4px #fff}
+.contract .chead{text-align:center;font-weight:700;letter-spacing:.06em;margin-bottom:8px;font-size:14px}
+.contract .chead small{font-weight:400;letter-spacing:0;color:#6B6888}
+.clause{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:8px 8px;margin:2px 0;font:inherit;font-size:14px;line-height:1.45;color:#1E1B3A;cursor:pointer;border-radius:6px}
+.clause:hover{background:#F6F1E4}
+.clause.flag{background:#FFE3E3;border-left-color:#E03131}
+.clause .num{font-weight:700;margin-right:4px}
+.contract .sig{margin-top:10px;text-align:right;font-style:italic;color:#6B6888}
+.reqs{display:flex;flex-direction:column;gap:1px;margin-top:6px;font-size:12px;font-weight:600}
+.reqs .ok{color:#087F5B}.reqs .no{color:#C92A2A}.reqs .soft{color:#8A5A00}
+small.ok{color:#087F5B}small.no{color:#C92A2A}small.soft{color:#8A5A00}

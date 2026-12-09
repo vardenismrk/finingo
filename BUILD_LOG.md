@@ -21,6 +21,12 @@ Challenge: F4 · Money basics nobody taught us
    - A character who grows up, with a wardrobe where brands add luck.
    - Health and discipline, and 5× streak rewards.
    - Choosing your own name and gender, and removing the start quiz.
+6. Contracts and requirements (v3.1):
+   - Contracts with 1–5 hidden mistakes to find before signing, with consequences and links back to lessons.
+   - Named universities and employers whose entry requirements depend on earlier decisions.
+   - More focus on the first job and the first flat.
+   - Luck shown as a % chance (1% base, 5% max).
+   - A yearly 💡 nudge so players discover every feature.
 
 ## What the AI got wrong, and how we fixed it
 - It could not create the GitHub repository itself (no permission), so we created `finingo` on github.com and the AI pushed to it.
@@ -31,6 +37,8 @@ Challenge: F4 · Money basics nobody taught us
 - Totals on the death screen mixed old and new euros; they are now shown in today's euros.
 - In v3 the first characters died too young (in their 30s–40s) because health dropped too fast; we slowed health loss and added recovery when young.
 - Some monthly habits (restaurants, game skins) first had a cost of €0, so the "bad" choice cost nothing; fixed.
+- Luck was first an abstract number (a €8,500 watch gave "+8 luck"), which testers found confusing. It is now a % chance with a 5% cap.
+- Automated play found a crash when a job's field (arts, teaching) had no employer list; fixed.
 - (add your own findings from testing here)
 
 ## Course theory behind our solution: where the user sees it

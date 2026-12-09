@@ -48,6 +48,7 @@ function newLife(c){
     debts:[], job:null, degree:false, student:false, housing:'parents', rent:0, kids:0, car:false, pet:false, pillar:null, pillar3:false, autoInvest:0,
     retired:false, pensionM:0, unemployed:0, benefit:0, happy:70, health:90, disc:70, iq:10, luck:0, price:1, infl:0.03, depRate:0.025,
     gym:false, gymUsed:true, flags:{}, future:[], seen:{}, queue:[], hist:[], log:[], decisions:[], taxes:0, intPaid:0, gains:0,
+    school:c.school || 60, exp:0, quizRight:0, volunteer:0, degreeField:null, uni:null, lessonAge:{}, gradAge:22,
     streak:0, bestStreak:0, rewards:0, gambled:0, quiz:null, lesson:null, usedLessons:[], lastCat:null, raiseYear:-1, docYear:-1, courseYear:-1,
     outfit:{shirt:'tee_white', pants:c.gender === 'f' ? 'skirt' : 'jeans', shoes:'sneakers', acc:'none'}, owned:['tee_white','jeans','skirt','sneakers','none']};
   pickLesson(L);
@@ -56,7 +57,9 @@ function newLife(c){
 const debtTotal = L => L.debts.reduce((s, d) => s + d.bal, 0);
 const portValue = L => Object.values(L.port).reduce((s, v) => s + v, 0);
 const netWorth = L => L.cash + L.savings + portValue(L) + L.pension + L.pension3 + L.home - debtTotal(L);
-const luckOf = L => clamp(L.luck + Object.values(L.outfit).reduce((s, id) => s + (WBY[id]?.luck || 0), 0), 0, 40);
+/* luck = % chance of a lucky moment each year: 1% base, clothes add at most +4%, total capped at 5% */
+const luckOf = L => Math.round(clamp(1 + Object.values(L.outfit).reduce((s, id) => s + (WBY[id]?.luck || 0), 0) + clamp(L.luck * 0.1, -0.5, 1), 0.5, 5) * 10) / 10;
+const lpct = v => (Math.round(v * 10) / 10) + '%';
 function say(L, ic, title, text='', kind='info', delta=null){ L.log.push({age:L.age, ic, title, text, kind, delta}); }
 function addDebt(L, name, amt, rate, months, min){
   amt = Math.max(0, amt);
@@ -75,7 +78,7 @@ function monthlyCost(L){
   if (L.housing === 'room' || L.housing === 'flat') c += L.rent;
   if (L.flags.rentTrap) c += 90 * L.price;
   c += L.kids * 300 * L.price + (L.car ? 140 : 0) * L.price + (L.pet ? 80 : 0) * L.price;
-  if (L.gym) c += 35 * L.price;
+  if (L.gym) c += (L.flags.gymPrice ? 47 : 35) * L.price;
   if (L.flags.healthyFood) c += 40 * L.price;
   if (L.flags.lotto) c += 8.7 * L.price;
   if (L.flags.smoker) c += 150 * L.price;
@@ -84,17 +87,18 @@ function monthlyCost(L){
 }
 const homePrice = L => Math.round(CITIES[L.city] * 160 * L.price / 1000) * 1000;
 function payDebts(L, amt){ let m = amt * L.price; L.debts.sort((a, b) => b.rate - a.rate); for (const d of L.debts){ const p = Math.min(d.bal, m); d.bal -= p; m -= p; } L.debts = L.debts.filter(d => d.bal > 1); return m; }
-function moveFlat(L, mult, trap){ const r = Math.round(CITIES[L.city] * mult * rnd(0.9, 1.1) * L.price / 10) * 10; L.housing = mult < 1 ? 'room' : 'flat'; L.rent = r; L.flags.rentTrap = trap; takeMoney(L, r * 2); L.happy += 6; }
-function buyHome(L){ const p = homePrice(L), down = p * 0.15; let m = down; const fc = Math.max(0, Math.min(L.cash + L.savings, m)); takeMoney(L, fc); m -= fc; for (const k in L.port){ const t = Math.min(L.port[k], m); L.port[k] -= t; m -= t; } addDebt(L, 'Mortgage', p * 0.85, 0.04, 360); L.home = p; L.housing = 'own'; L.rent = 0; L.flags.rentTrap = false; L.happy += 10; }
+function moveFlat(L, mult, trap){ leaveLease(L); const r = Math.round(CITIES[L.city] * mult * rnd(0.9, 1.1) * L.price / 10) * 10; L.housing = mult < 1 ? 'room' : 'flat'; L.rent = r; L.flags.rentTrap = trap; takeMoney(L, r * 2); L.happy += 6; L.pendingContract = {kind:'rent', ctx:{type:mult < 1 ? 'room' : 'flat', rent:r, landlord:'the landlord', where:L.city, pre:true}}; }
+function leaveLease(L){ if (L.flags.leasePenalty && (L.housing === 'room' || L.housing === 'flat')){ takeMoney(L, L.rent * 6); say(L, '📄', 'Lease penalty: 6 months\' rent', `${eur(L.rent * 6)}: the early-exit clause you signed.`, 'bad', -L.rent * 6); } L.flags.leasePenalty = false; }
+function buyHome(L){ const p = homePrice(L), down = p * 0.15; let m = down; const fc = Math.max(0, Math.min(L.cash + L.savings, m)); takeMoney(L, fc); m -= fc; for (const k in L.port){ const t = Math.min(L.port[k], m); L.port[k] -= t; m -= t; } addDebt(L, 'Mortgage', p * 0.85, 0.04, 360); L.home = p; L.housing = 'own'; L.rent = 0; L.flags.rentTrap = false; L.flags.leasePenalty = false; L.happy += 10; L.pendingContract = {kind:'mortgage', ctx:{amt:p * 0.85, pre:true}}; }
 function rateShock(L, d){ const m = L.debts.find(x => x.name === 'Mortgage'); if (m){ m.rate += d; m.pay *= 1 + d * 8; } }
 function consolidate(L, rate){ const hi = L.debts.filter(d => d.rate >= 0.15); const sum = hi.reduce((s, d) => s + d.bal, 0); L.debts = L.debts.filter(d => d.rate < 0.15); addDebt(L, 'Consolidation loan', sum, rate, 48); }
 function halveAssets(L){ L.cash /= 2; L.savings /= 2; for (const k in L.port) L.port[k] /= 2; L.home /= 2; }
 
 /* ---------- special scenarios: school and first job ---------- */
 sc('school','start','work',[18,18],'🎓 School is over!','You are 18 and live with your parents in {city}. What\'s next?',[
-  c('Go to university and live in a dorm', true, 'A degree means ~4 years of low income, but graduates usually earn more over their working life.', {fn:L => { L.student = true; L.housing = 'dorm'; }, iq:3}),
+  c('Apply to university (your exam score: {school}/100)', true, 'A degree means years of low income, but graduates usually earn more. Which universities accept you depends on your exam score and habits.', {fn:L => { L.wantUni = 'school'; }, iq:2}),
   c('Start working right away', true, 'A salary now and work experience. Growth may be slower without a degree.', {fn:L => { L.queue.unshift('firstjob'); }}),
-  c('Gap year travelling (~{€1500})', false, 'Great memories, but it starts your adult life with less money.', {$:-1500, h:12, fn:L => { L.future.push({age:19, id:'firstjob'}); }}),
+  c('Gap year travelling (~{€1500})', false, 'Great memories, but it starts your adult life with less money.', {$:-1500, h:12, fn:L => { L.flags.gapTravel = true; L.future.push({age:19, id:'firstjob'}); }}),
 ],{w:0});
 sc('firstjob','start','work',[18,99],'💼 A job offer','',[],{w:0});
 
@@ -102,7 +106,10 @@ sc('firstjob','start','work',[18,99],'💼 A job offer','',[],{w:0});
 function pickLesson(L){
   let pool = LESSONS.map((l, i) => i).filter(i => !L.usedLessons.includes(i));
   if (!pool.length){ L.usedLessons = []; pool = LESSONS.map((l, i) => i); }
-  L.lesson = pick(pool); L.usedLessons.push(L.lesson);
+  const w = i => ['home','work'].includes(LESSONS[i].topic) ? 2.2 : LESSONS[i].topic === 'spend' || LESSONS[i].topic === 'credit' ? 1.3 : 1;
+  let t = Math.random() * pool.reduce((a, i) => a + w(i), 0), ch = pool[0];
+  for (const i of pool){ t -= w(i); if (t <= 0){ ch = i; break; } }
+  L.lesson = ch; L.usedLessons.push(ch); L.lessonAge = L.lessonAge || {}; L.lessonAge[ch] = L.age;
 }
 
 /* ---------- one year ---------- */
@@ -161,7 +168,10 @@ function ageUp(){
   if (L.job) L.job.gross *= 1 + L.infl + rnd(-0.005, 0.03);
   L.age++;
   /* stages */
-  if (L.student && L.age >= 22){ L.student = false; L.degree = true; L.housing = 'parents'; L.job = null; L.queue.push('firstjob'); say(L, '🎓', 'Graduated!', 'Back at your parents\' place while you look for a job.', 'big'); }
+  if (L.job) L.exp += 1; else if (L.student) L.exp += 0.25;
+  if (L.uniFee && (L.student || L.partStudy)){ takeMoney(L, L.uniFee * L.price); say(L, '🎓', 'Tuition fee paid', 'Paid study place: the fee is due every year.', 'info', -L.uniFee * L.price); }
+  if (L.student && L.age >= (L.gradAge || 22)){ L.student = false; L.degree = true; L.degreeField = L.degreeField || 'business'; L.uniFee = 0; L.housing = 'parents'; L.job = null; L.queue.push('firstjob'); say(L, '🎓', `Graduated from ${L.uni || 'university'}!`, `Degree: ${FIELDS[L.degreeField]}. Back at your parents' place while you look for a job.`, 'big'); }
+  if (L.partStudy && L.age >= L.partStudy.until){ L.degree = true; L.degreeField = L.partStudy.field; L.uni = L.partStudy.uni; L.partStudy = null; L.uniFee = 0; say(L, '🎓', `Graduated (part-time) from ${L.uni}!`, `Degree: ${FIELDS[L.degreeField]}. New jobs are open to you now.`, 'big'); }
   if (L.unemployed === 0 && L.pending === 'rehire'){ L.pending = null; L.job = {title:'New job', gross:L._back}; say(L, '💼', 'New job found', `${eur(L._back)} gross.`, 'good'); }
   if (!L.retired && L.age >= 65){
     const last = L.job ? payslipL(L, L.job.gross).net : 600 * L.price;
@@ -193,7 +203,7 @@ function ageUp(){
   /* events for this year */
   const due = L.future.filter(f => f.age <= L.age); L.future = L.future.filter(f => f.age > L.age);
   for (const f of due) L.queue.push(f.id);
-  if (chance(0.012 + luckOf(L) * 0.003)){ const lk = pickEvent(L, true); if (lk) L.queue.push(lk); }
+  if (chance(luckOf(L) / 100)){ const lk = pickEvent(L, true); if (lk) L.queue.push(lk); }
   const n = chance(0.3) ? 2 : chance(0.9) ? 1 : 0;
   for (let i = 0; i < n; i++){ const e = pickEvent(L, false); if (e && !L.queue.includes(e)) L.queue.push(e); }
 }
@@ -209,7 +219,8 @@ function eligible(e, L, lucky){
 function pickEvent(L, lucky){
   const pool = SC.filter(e => eligible(e, L, lucky));
   if (!pool.length) return null;
-  const w = e => (e.w || 1) * (e.cat === L.lastCat ? 0.25 : 1);
+  const TW = {work:1.8, home:2, spend:1.3, credit:1.3, safety:0.7};
+  const w = e => (e.w || 1) * (TW[e.topic] || 1) * (e.cat === L.lastCat ? 0.25 : 1);
   let t = Math.random() * pool.reduce((s, e) => s + w(e), 0);
   for (const e of pool){ t -= w(e); if (t <= 0) return e.id; }
   return pool[0].id;
@@ -224,7 +235,7 @@ function endLife(){
 const SCBY = () => Object.fromEntries(SC.map(s => [s.id, s]));
 let SCMAP = null;
 function fmt(L, s){
-  return String(s).replace(/\{€(\d+(?:\.\d+)?)\}/g, (_, n) => eur(+n * L.price)).replace(/\{city\}/g, L.city)
+  return String(s).replace(/\{€(\d+(?:\.\d+)?)\}/g, (_, n) => eur(+n * L.price)).replace(/\{city\}/g, L.city).replace(/\{school\}/g, L.school)
     .replace(/\{€rent\}/g, eur(CITIES[L.city] * L.price)).replace(/\{€home\}/g, eur(homePrice(L)));
 }
 function applyFx(L, fx){
@@ -265,6 +276,13 @@ function resolveChoice(L, e, ch){
     } else { applyFx(L, ch.fail.fx); why = ch.fail.why; }
   } else applyFx(L, ch.fx);
   if (e.onPick) e.onPick(L);
+  if (ch.fx && ch.fx.later){ if (ch.fx.later[0] === 'cq_phone') L.flags.noPhone = true; if (ch.fx.later[0] === 'cq_laptop') L.flags.noLaptop = true; }
+  if (e.id === 'cq_phone') L.flags.noPhone = false;
+  if (e.id === 'cq_laptop') L.flags.noLaptop = false;
+  if (e.id === 'cq_vmi') L.flags.taxTrouble = true;
+  if (e.id === 'cq_card_missed') L.flags.badCredit = true;
+  const dbt = ok && ch.fx && ch.fx.debt;
+  if (dbt && dbt[1] >= 400 && !/instalment|plan|guarantee|fraud|student|overdraft/i.test(dbt[0]) && chance(0.65)) L.pendingContract = {kind:'loan', ctx:{name:dbt[0], amt:dbt[1] * L.price, rate:dbt[2]}};
   return {good, why, ok, extra};
 }
 
@@ -332,7 +350,7 @@ function avatar(L, w=150, h=190){
 }
 
 /* ---------- create character (no quiz) ---------- */
-function newCreate(){ const gender = 'm'; return {name:'', gender, city:pick(Object.keys(CITIES)), fam:pick(['tight','tight','normal','normal','normal','comfy']), hair:pick(['#3B2A20','#1E1B1B','#B5833F','#7A4A2A','#D9B26F']), skin:pick(['#F1C9A5','#E0AC80','#C98E62','#F6D7BE'])}; }
+function newCreate(){ const gender = 'm'; return {name:'', gender, city:pick(Object.keys(CITIES)), fam:pick(['tight','tight','normal','normal','normal','comfy']), school:Math.round(rnd(40, 92)), hair:pick(['#3B2A20','#1E1B1B','#B5833F','#7A4A2A','#D9B26F']), skin:pick(['#F1C9A5','#E0AC80','#C98E62','#F6D7BE'])}; }
 function renderCreate(){
   creating = creating || newCreate();
   const c = creating;
@@ -347,6 +365,7 @@ function renderCreate(){
       <div class="gsel"><button data-g="m" class="${c.gender==='m'?'on':''}">👦 Male</button><button data-g="f" class="${c.gender==='f'?'on':''}">👧 Female</button><button data-g="x" class="${c.gender==='x'?'on':''}">🧑 Prefer not to say</button></div>
     </div></div>
     <div class="kv"><span>🏙️ City</span><select id="ccity" class="field" style="width:auto;margin:0;padding:6px">${Object.keys(CITIES).map(k => `<option ${k===c.city?'selected':''}>${k}</option>`).join('')}</select></div>
+    <div class="kv"><span>📝 School exam score</span><b>${c.school}/100<br><small>decides which universities will take you</small></b></div>
     <div class="kv"><span>${FAMILIES[c.fam].e} Family</span><b>${FAMILIES[c.fam].t}<br><small>you start with ${eur(FAMILIES[c.fam].cash)}</small></b></div>
     <div class="row" style="margin-top:12px"><button class="btn ghost small" id="reroll">🎲 Random family & look</button><button class="btn small grow" id="startlife">Start my life →</button></div>
   </div>`;
@@ -376,7 +395,7 @@ function renderLife(){
   return `${segBanner()}<div class="lifegrid"><div class="side">
     <div class="card">
       <div class="avatarwrap">${avatar(L)}<div>
-        <b style="font-size:20px">${esc(L.name)}</b><br><span class="chip v">Age ${L.age}</span> <span class="chip s">🍀 Luck ${luckOf(L)}</span>
+        <b style="font-size:20px">${esc(L.name)}</b><br><span class="chip v">Age ${L.age}</span> <span class="chip s">🍀 Luck ${lpct(luckOf(L))}</span>
         <br><small>${L.city} · ${({parents:'🏡 With parents', dorm:'🏫 Dorm', room:'🛏️ Rented room', flat:'🏠 Rented flat', own:'🔑 Own flat'})[L.housing]}${L.kids ? ` · 👶×${L.kids}` : ''}${L.car ? ' · 🚗' : ''}${L.pet ? ' · 🐶' : ''}</small>
         <br><button class="btn ghost small" data-sheet="wardrobe" style="margin-top:8px">👕 Wardrobe</button>
       </div></div>
@@ -503,6 +522,9 @@ function nextModal(){
   const L = S.life;
   if (!L || !L.alive){ modal = null; render(); window.scrollTo(0, 0); return; }
   if (L.pendingReward){ modal = {type:'reward'}; render(); return; }
+  if (L.pendingContract){ const pc = L.pendingContract; L.pendingContract = null; openContract(pc.kind, pc.ctx); return; }
+  if (L.wantUni){ modal = {type:'sheet', name:'uni'}; render(); return; }
+  if (!L.queue.length && L.age > 18 && L.nudgeAge !== L.age){ L.nudgeAge = L.age; const n = pickNudge(L); if (n){ modal = {type:'nudge', n}; save(); render(); return; } }
   if (L.queue.length){ const id = L.queue.shift(); modal = {type:'event', id}; L.seen[id] = L.age; L.lastCat = SCMAP[id].cat; save(); render(); return; }
   modal = null; save(); render();
 }
@@ -512,17 +534,18 @@ function streakHit(L, good){
 }
 function choicesFor(L, e){
   if (e.id === 'firstjob'){
-    const o = L._offer || (L._offer = S.segment === 'employer' && L.age === 18 ? {title:'Junior customer specialist at UAB Pavyzdys', gross:Math.round(1450 * L.price)} : jobOffers(L)[0]);
+    const o = L._offer || (L._offer = S.segment === 'employer' && L.age === 18 ? {title:'Junior customer specialist', company:'UAB Pavyzdys', gross:Math.round(1450 * L.price)} : (jobOffers(L).filter(x => !jobReqs(L, x).some(r => r.hard && !r.ok))[0] || {title:'Cleaner', company:'Gintaras Retail', gross:Math.round(1153 * L.price)}));
+    const sign = g => L2 => { L2.pendingContract = {kind:'job', ctx:{title:o.title, company:o.company, gross:g, first:true}}; delete L2._offer; };
     return [
-      c(`Accept ${eur(o.gross)} gross`, true, 'Here is your payslip: gross minus Sodra, health insurance and income tax.', {fn:L2 => { L2.job = {title:o.title, gross:o.gross}; delete L2._offer; }}),
-      c('Ask for 10% more', true, 'Negotiating is normal. Even when it fails, you rarely lose the offer.', {fn:L2 => { L2.job = {title:o.title, gross:Math.round(o.gross * 1.1)}; delete L2._offer; }}, {p:0.35, best:true, fail:{fx:{fn:L2 => { L2.job = {title:o.title, gross:o.gross}; delete L2._offer; }}, why:'They said no, but you still got the job at the original salary.'}}),
+      c(`Accept ${eur(o.gross)} gross: read the contract`, true, 'Before signing, read the employment contract carefully. Next: find its mistakes.', {fn:sign(o.gross)}),
+      c('Ask for 10% more', true, 'Negotiating is normal. Even when it fails, you rarely lose the offer.', {fn:sign(Math.round(o.gross * 1.1))}, {p:0.35, best:true, fail:{fx:{fn:sign(o.gross)}, why:'They said no, but the offer at the original salary still stands.'}}),
       c('Decline and keep looking', false, 'No salary this year. Searching longer only pays off if you have savings.', {fn:L2 => { delete L2._offer; L2.future.push({age:L2.age + 1, id:'firstjob'}); }, h:-3}),
     ];
   }
   return e.choices;
 }
 function eventText(L, e){
-  if (e.id === 'firstjob'){ choicesFor(L, e); return `${esc(L._offer.title)}. The contract says <b>${eur(L._offer.gross)} a month gross</b>. How much is that in your bank account?`; }
+  if (e.id === 'firstjob'){ choicesFor(L, e); return `<b>${esc(L._offer.company)}</b> offers you a job: ${esc(L._offer.title)}. The offer says <b>${eur(L._offer.gross)} a month gross</b>. How much is that in your bank account?`; }
   return fmt(L, e.text);
 }
 function renderModal(){
@@ -566,7 +589,6 @@ function renderModal(){
     } else {
       const r = modal.res;
       inner += `<div class="card ${r.good ? 'mint' : 'coral'}" style="margin-bottom:8px"><b>${r.good ? '✅ Smart money move' : '⚠️ Costly choice'}${r.ok === false ? ' · didn\'t work out' : ''}</b><br>${esc(fmt(L, r.why))}${r.extra ? `<br><b>${r.extra}</b>` : ''}${r.info ? `<br><small>${esc(r.info)}</small>` : ''}</div>
-        ${e.id === 'firstjob' && L.job ? payslipHTML(L, L.job.gross) : ''}
         <div class="lesson">${r.good ? '👍 <b>Why it helps:</b> ' : '👎 <b>Why it hurts:</b> '}${esc(fmt(L, r.why))}</div>
         ${r.streakMsg ? `<p class="center"><b>${r.streakMsg}</b></p>` : ''}
         <button class="btn" id="evok">Continue</button>`;
@@ -574,18 +596,21 @@ function renderModal(){
   }
   if (modal.type === 'reward'){
     inner = `<div class="evhead">🔥 ${L.streak}-streak reward!</div><div class="big">5 good answers and decisions in a row. Pick a reward:</div>
-      <button class="opt" data-rw="clover">🍀 Four-leaf clover pin<span class="sub">Wearable, +3 luck</span></button>
+      <button class="opt" data-rw="clover">🍀 Four-leaf clover pin<span class="sub">Wearable, +0.6% luck</span></button>
       <button class="opt" data-rw="disc">💪 Discipline refill<span class="sub">+30 discipline</span></button>
       <button class="opt" data-rw="cash">💶 Bonus ${eur(500 * L.price)}</button>
-      <button class="opt" data-rw="iq">🧠 +10 Money IQ and +2 luck</button>`;
+      <button class="opt" data-rw="iq">🧠 +10 Money IQ and +0.2% luck</button>`;
   }
   if (modal.type === 'sheet') inner = sheet(modal.name, L);
+  if (modal.type === 'contract') inner = contractHTML(L);
+  if (modal.type === 'nudge'){ const n = modal.n; inner = `<div class="evhead">💡 Something new to try · age ${L.age}</div><div class="big">${n.ic} ${esc(n.t)}</div><p>${n.text}</p>
+    <div class="row"><button class="btn grow" id="ngo">${esc(n.btn)} →</button><button class="btn ghost small" id="nskip">Ignore</button></div>`; }
   m.innerHTML = `<div class="overlay" id="ov"><div class="sheet">${inner}</div></div>`;
   $('#ov').onclick = ev => { if (ev.target.id === 'ov' && modal.type === 'sheet') closeSheet(); };
   /* quiz */
   $$('[data-qa]').forEach(b => b.onclick = () => {
     const les = LESSONS[L.lesson]; modal.ans = +b.dataset.qa; const ok = modal.ans === les.a;
-    L.quiz = ok ? 'right' : 'wrong'; L.iq = clamp(L.iq + (ok ? 2 : 0)); streakHit(L, ok);
+    L.quiz = ok ? 'right' : 'wrong'; if (ok) L.quizRight = (L.quizRight || 0) + 1; L.iq = clamp(L.iq + (ok ? 2 : 0)); streakHit(L, ok);
     S.stats[les.topic] = S.stats[les.topic] || {good:0, bad:0}; S.stats[les.topic][ok ? 'good' : 'bad']++;
     say(L, ok ? '📗' : '📕', `Quiz: ${les.t}`, ok ? 'Answered correctly. Better options this year.' : `Wrong answer. Correct: ${les.o[les.a]}`, ok ? 'good' : 'bad');
     save(); renderModal();
@@ -617,8 +642,15 @@ function renderModal(){
     save(); nextModal();
   });
   bindSheet(L);
+  if (modal.type === 'contract') bindContract(L);
+  const ng = $('#ngo'); if (ng) ng.onclick = () => { const n = modal.n; if (n.tab) sheetTab = n.tab; modal = {type:'sheet', name:n.sheet}; if (n.sheet === 'uni') L.wantUni = 'nudge'; save(); renderModal(); };
+  const nk = $('#nskip'); if (nk) nk.onclick = () => { modal = null; save(); nextModal(); };
 }
-function closeSheet(){ modal = null; save(); render(); }
+function closeSheet(){
+  const L = S.life;
+  if (modal && modal.name === 'uni' && L && L.wantUni){ const fromSchool = L.wantUni === 'school'; L.wantUni = null; if (fromSchool && !L.student){ L.queue.unshift('firstjob'); say(L, '🎓', 'No university this year', 'You decided to start working.', 'info'); } modal = null; nextModal(); return; }
+  modal = null; save(); render();
+}
 
 /* ---------- jobs ---------- */
 function jobOffers(L){
@@ -629,7 +661,8 @@ function jobOffers(L){
   while (out.length < 3 && used.size < pool.length){
     const j = pick(pool); if (used.has(j[0])) continue; used.add(j[0]);
     const deg = j[2] === 'degree';
-    out.push({title:(deg && senior > 1.25 ? 'Senior ' + j[0].replace('Junior ', '').toLowerCase() : j[0]), gross:Math.round(j[1] * rnd(0.92, 1.08) * (deg ? senior : Math.min(senior, 1.12)) * L.price / 10) * 10});
+    const f = jobField(j[0]);
+    out.push({tier:j[2], base:j[1] * (deg && senior > 1.25 ? 1.3 : 1), company:pick(COMPANIES[f || (j[2] === 'degree' ? 'any' : 'retail')]), title:(deg && senior > 1.25 ? 'Senior ' + j[0].replace('Junior ', '').toLowerCase() : j[0]), gross:Math.round(j[1] * rnd(0.92, 1.08) * (deg ? senior : Math.min(senior, 1.12)) * L.price / 10) * 10});
   }
   return out;
 }
@@ -640,12 +673,16 @@ function sheet(name, L){
   if (name === 'job'){
     if (!L._offers || L._offersAge !== L.age){ L._offers = L.retired ? [] : jobOffers(L); L._offersAge = L.age; L._applied = []; }
     return `<div class="big">💼 Job</div>
-      ${L.job ? `<b>${esc(L.job.title)}</b>${payslipHTML(L, L.job.gross)}
+      ${L.job ? `<b>${esc(L.job.title)}</b>${L.job.company ? ` · <small>${esc(L.job.company)}</small>` : ''}${L.degree ? `<br><small>🎓 Degree: ${FIELDS[L.degreeField] || ''}${L.uni ? ' · ' + esc(L.uni) : ''}</small>` : ''} <small>· ${Math.floor(L.exp)} yrs experience</small>${payslipHTML(L, L.job.gross)}
         <div class="row"><button class="btn small grow" id="raise" ${L.raiseYear===L.age?'disabled':''}>🤝 Ask for a raise</button><button class="btn coral small" id="quit">Quit</button></div>`
         : L.retired ? '<p>You are retired. 🏖️</p>' : '<p class="muted">No job right now.</p>'}
       ${!L.retired ? `<h3 style="margin-top:14px">Job ads this year${L.student ? ' (part-time)' : ''}</h3>
         <small class="muted">Interviews can fail. Luck (and an office blazer) helps.</small>
-        ${L._offers.map((o, i) => `<button class="opt" data-take="${i}" ${L._applied.includes(i) ? 'disabled' : ''}>${esc(o.title)}<span class="sub">${eur(o.gross)} gross → ${eur(payslipL(L, o.gross).net)} net a month${L._applied.includes(i) ? ' · rejected this year' : ''}</span></button>`).join('')}` : ''}${close}`;
+        ${L._offers.map((o, i) => { const rq = jobReqs(L, o), hard = rq.some(r => r.hard && !r.ok); return `<button class="opt" data-take="${i}" ${L._applied.includes(i) || hard ? 'disabled' : ''}>${esc(o.title)} · <small>${esc(o.company)}</small><span class="sub">${eur(o.gross)} gross → ${eur(payslipL(L, o.gross).net)} net a month${L._applied.includes(i) ? ' · rejected this year' : ''}</span>
+          <span class="reqs">${rq.map(r => `<span class="${r.ok ? 'ok' : r.hard ? 'no' : 'soft'}">${r.ok ? '✅' : r.hard ? '❌' : '⚠️'} ${esc(r.t)}</span>`).join('')}</span></button>`; }).join('')}
+        <small class="muted">❌ = you can't apply (your earlier decisions matter) · ⚠️ = lower chance</small>` : ''}
+      ${!L.degree && !L.student && !L.retired && L.age < 50 ? `<button class="btn ghost small" data-sheet="uni" style="margin-top:10px">🎓 Universities: study${L.job ? ' part-time' : ''}</button>` : ''}
+      ${L.partStudy ? `<p><small>🎓 Studying part-time at ${esc(L.partStudy.uni)} until age ${L.partStudy.until}.</small></p>` : ''}${close}`;
   }
   if (name === 'money'){
     const tabs = `<div class="tabsin">${[['save','🏦 Savings'],['inv','📈 Invest'],['debt','💳 Debts'],['pen','🧓 Pension']].map(([k, t]) => `<button data-tab="${k}" class="${sheetTab===k?'on':''}">${t}</button>`).join('')}</div>`;
@@ -693,21 +730,25 @@ function sheet(name, L){
       <button class="opt" data-act="course" ${L.courseYear===L.age?'disabled':''}>📚 Personal-finance course<span class="sub">${eur(80 * L.price)} · +8 Money IQ · once a year</span></button>
       <button class="opt" data-act="holiday">🌴 Holiday<span class="sub">${eur(700 * L.price)} · +12 happiness, +10 discipline</span></button>
       <button class="opt" data-act="party">🎉 Party with friends<span class="sub">${eur(80 * L.price)} · +4 happiness</span></button>
-      <button class="opt" data-act="volunteer">🤝 Volunteer<span class="sub">Free · +6 happiness, +1 luck</span></button>
+      <button class="opt" data-act="volunteer" ${L.volunteerYear === L.age ? 'disabled' : ''}>🤝 Volunteer<span class="sub">Free · +6 happiness, +0.1% luck · helps university applications · once a year</span></button>
+      ${!L.flags.licence && L.age >= 18 ? `<button class="opt" data-act="licence">🚗 Driving licence<span class="sub">${eur(700 * L.price)} · needed for driver and courier jobs · the test can fail</span></button>` : ''}
       ${L.age >= 20 ? `<h3 style="margin-top:12px">🎰 Gambling (20+)</h3><div class="lesson">The house always has an edge. Roulette on red: 18/37 = 48.6% to double. On average, you lose.</div>
         <button class="opt" data-act="roulette">🎡 Bet ${eur(50 * L.price)} on red</button>
         <button class="opt" data-act="slots">🎰 Slot machine ${eur(20 * L.price)}<span class="sub">1% chance of 50×, 15% chance of 2×</span></button>` : '<p class="muted">🎰 Gambling is only available from age 20.</p>'}${close}`;
   }
+  if (name === 'uni') return uniSheet(L) + close;
   if (name === 'wardrobe'){
     const slots = [['shirt','👕 Tops'],['pants','👖 Bottoms'],['shoes','👟 Shoes'],['acc','💍 Accessories']];
     return `<div class="big">👕 Wardrobe</div><div class="center">${avatar(L, 120, 150)}</div>
-      <p class="center"><small>Branded items add luck (lucky moments, interviews, risky bets), but they cost a lot. Is status worth it?</small></p>
-      ${slots.map(([s, t]) => `<h3>${t}</h3><div class="wardrobe">${WARDROBE.filter(w => w.slot === s && (!w.reward || L.owned.includes(w.id))).map(w => { const own = L.owned.includes(w.id), on = L.outfit[s] === w.id; return `<button class="witem ${on ? 'on' : ''}" data-wear="${w.id}"><span class="sw" style="background:${w.c}"></span><b>${w.n}</b><br><small>${own ? (on ? '✅ wearing' : 'owned: tap to wear') : eur(w.price * L.price)}${w.luck ? ` · +${w.luck} luck` : ''}${w.brand ? ' · 🏷️ brand' : ''}</small></button>`; }).join('')}</div>`).join('')}${close}`;
+      <p class="center"><small>🍀 Your luck: <b>${lpct(luckOf(L))}</b> chance of a lucky moment each year (1% base, max 5%). Branded items add a little luck, but they cost a lot. Is +0.6% worth ${eur(480 * L.price)}?</small></p>
+      ${slots.map(([s, t]) => `<h3>${t}</h3><div class="wardrobe">${WARDROBE.filter(w => w.slot === s && (!w.reward || L.owned.includes(w.id))).map(w => { const own = L.owned.includes(w.id), on = L.outfit[s] === w.id; return `<button class="witem ${on ? 'on' : ''}" data-wear="${w.id}"><span class="sw" style="background:${w.c}"></span><b>${w.n}</b><br><small>${own ? (on ? '✅ wearing' : 'owned: tap to wear') : eur(w.price * L.price)}${w.luck ? ` · +${lpct(w.luck)} luck` : ''}${w.brand ? ' · 🏷️ brand' : ''}</small></button>`; }).join('')}</div>`).join('')}${close}`;
   }
   return close;
 }
 function bindSheet(L){
   const c0 = $('#shclose'); if (c0) c0.onclick = closeSheet;
+  $$('.sheet [data-sheet]').forEach(b => b.onclick = () => { modal = {type:'sheet', name:b.dataset.sheet}; renderModal(); });
+  $$('[data-uni]').forEach(b => b.onclick = () => applyUni(L, ...b.dataset.uni.split(':')));
   $$('[data-tab]').forEach(b => b.onclick = () => { sheetTab = b.dataset.tab; renderModal(); });
   $$('[data-amt]').forEach(b => b.onclick = () => { amt = b.dataset.amt === 'all' ? 'all' : +b.dataset.amt; renderModal(); });
   $$('[data-mv]').forEach(b => b.onclick = () => {
@@ -723,6 +764,7 @@ function bindSheet(L){
   $$('[data-pay]').forEach(b => b.onclick = () => {
     const i = +b.dataset.pay, d = L.debts[i]; const a = Math.min(d.bal, Math.max(0, L.cash), amt === 'all' ? Infinity : amt * L.price);
     if (a <= 0){ toast('No cash'); return; }
+    const fee = d.early ? a * (d.name === 'Mortgage' ? 0.05 : 0.1) : 0; if (fee){ L.cash -= fee; toast(`Early-repayment fee: ${eur(fee)} (from your contract)`); }
     d.bal -= a; L.cash -= a; if (d.bal < 1){ L.debts.splice(i, 1); say(L, '🎉', `Paid off: ${d.name}`, '', 'good'); L.iq = clamp(L.iq + 3); }
     toast(`Paid ${eur(a)}`); save(); render();
   });
@@ -736,10 +778,10 @@ function bindSheet(L){
   });
   $$('[data-take]').forEach(b => b.onclick = () => {
     const i = +b.dataset.take, o = L._offers[i];
-    const p = 0.55 + luckOf(L) * 0.02 + (L.outfit.shirt === 'suit_jacket' ? 0.1 : 0) + L.iq * 0.001;
+    const soft = jobReqs(L, o).filter(r => !r.hard && !r.ok).length;
+    const p = Math.max(0.05, 0.6 + luckOf(L) * 0.02 + (L.outfit.shirt === 'suit_jacket' ? 0.1 : 0) + L.iq * 0.001 - soft * 0.18);
     if (!chance(p)){ L._applied.push(i); toast('Rejected after the interview 😕'); say(L, '📨', `Rejected: ${o.title}`, 'Try another ad. Interviews are partly luck.', 'bad'); save(); render(); return; }
-    L.job = {title:o.title, gross:o.gross}; L.unemployed = 0; if (L.pending === 'rehire') L.pending = null;
-    L._offers = null; say(L, '💼', `New job: ${o.title}`, `${eur(o.gross)} gross → ${eur(payslipL(L, o.gross).net)} net.`, 'good'); toast('You got the job!'); save(); render();
+    L._offers = null; toast('They want you! Read the contract first.'); openContract('job', {title:o.title, company:o.company, gross:o.gross});
   });
   const r = $('#raise'); if (r) r.onclick = () => {
     L.raiseYear = L.age; const ok = chance(0.2 + L.iq / 300 + luckOf(L) * 0.01);
@@ -751,9 +793,8 @@ function bindSheet(L){
   $$('[data-home]').forEach(b => b.onclick = () => {
     const h = b.dataset.home, base = CITIES[L.city] * L.price;
     if (h === 'parents'){ L.housing = 'parents'; L.rent = 0; L.flags.rentTrap = false; say(L, '🏡', 'Moved back to the parents', '', 'info'); }
-    else { const rent = Math.round((h === 'room' ? base * 0.55 : base) / 10) * 10; if (L.cash + L.savings < rent * 2){ toast('You need rent + deposit'); return; }
-      takeMoney(L, rent * 2); L.housing = h; L.rent = rent; L.flags.rentTrap = false; L.happy = clamp(L.happy + 5); say(L, '🏠', `Moved into a ${h === 'room' ? 'room' : '1-room flat'}`, `${eur(rent)}/month`, 'info', -rent * 2); }
-    save(); closeSheet();
+    else { const cx = rentCtx(L, h); if (L.cash + L.savings < cx.rent * 2){ toast('You need rent + deposit'); return; } openContract('rent', cx); return; }
+    leaveLease(L); save(); closeSheet();
   });
   $$('[data-wear]').forEach(b => b.onclick = () => {
     const w = WBY[b.dataset.wear];
@@ -770,7 +811,8 @@ function bindSheet(L){
     const cost = ({course:80, holiday:700, party:80, therapy:250, roulette:50, slots:20}[a] || 0) * P;
     if (cost && L.cash < cost){ toast('Not enough cash'); return; }
     L.cash -= cost;
-    if (a === 'gym'){ L.gym = !L.gym; say(L, '🏋️', L.gym ? 'Joined a gym' : 'Cancelled the gym', '', 'info'); }
+    if (a === 'gym'){ if (!L.gym){ openContract('gym', {}); return; } L.gym = false; if (L.flags.gymFee){ takeMoney(L, 250 * P); } say(L, '🏋️', 'Cancelled the gym', '', 'info'); }
+    if (a === 'licence'){ L.cash += cost; if (L.cash < 700 * P){ toast('Need ' + eur(700 * P)); return; } L.cash -= 700 * P; if (chance(0.45 + L.disc / 200)){ L.flags.licence = true; say(L, '🚗', 'Got a driving licence', 'Opens driver and courier jobs.', 'good', -700 * P); toast('Passed! 🚗'); } else { say(L, '🚗', 'Failed the driving test', 'Try again: practice (discipline) helps.', 'bad', -700 * P); toast('Failed the test'); } }
     if (a === 'food'){ L.flags.healthyFood = !L.flags.healthyFood; say(L, '🥗', L.flags.healthyFood ? 'Started eating healthy' : 'Stopped the healthy-eating plan', '', 'info'); }
     if (a === 'home_workout'){ L.health = clamp(L.health + 6); L.disc = clamp(L.disc - 8); L.homeWorkout = L.age; say(L, '🤸', 'Home workouts', '+6 health', 'good'); }
     if (a === 'walk'){ L.health = clamp(L.health + 3); L.disc = clamp(L.disc + 4); L.walk = L.age; say(L, '🚶', 'Daily walks', 'Small habits build discipline.', 'good'); }
@@ -780,7 +822,7 @@ function bindSheet(L){
     if (a === 'course'){ L.iq = clamp(L.iq + 8); L.courseYear = L.age; say(L, '📚', 'Finance course', '+8 Money IQ', 'good', -cost); }
     if (a === 'holiday'){ L.happy = clamp(L.happy + 12); L.disc = clamp(L.disc + 10); say(L, '🌴', 'Holiday', '', 'info', -cost); }
     if (a === 'party'){ L.happy = clamp(L.happy + 4); say(L, '🎉', 'Party', '', 'info', -cost); }
-    if (a === 'volunteer'){ L.happy = clamp(L.happy + 6); L.luck += 1; say(L, '🤝', 'Volunteered', 'Good karma: +1 luck', 'good'); }
+    if (a === 'volunteer'){ L.volunteerYear = L.age; L.volunteer = (L.volunteer || 0) + 1; L.happy = clamp(L.happy + 6); L.luck += 1; say(L, '🤝', 'Volunteered', 'Good karma: +0.1% luck', 'good'); }
     if (a === 'roulette'){ L.gambled++; const win = chance(18/37 + luckOf(L) * 0.002); if (win){ L.cash += cost * 2; toast(`🎉 Won ${eur(cost * 2)}`); say(L, '🎡', 'Roulette: won', '', 'luck', cost); } else { toast(`Lost ${eur(cost)}`); say(L, '🎡', 'Roulette: lost', '', 'bad', -cost); } if (L.gambled === 8) L.future.push({age:L.age + 1, id:'cq_gambling'}); }
     if (a === 'slots'){ L.gambled++; const r = Math.random(); const mult = r < 0.01 + luckOf(L) * 0.0005 ? 50 : r < 0.16 ? 2 : 0; if (mult){ L.cash += cost * mult; toast(`🎰 ×${mult}! +${eur(cost * mult)}`); say(L, '🎰', `Slots: ×${mult}`, '', 'luck', cost * (mult - 1)); } else { toast(`Lost ${eur(cost)}`); say(L, '🎰', 'Slots: lost', '', 'bad', -cost); } if (L.gambled === 8) L.future.push({age:L.age + 1, id:'cq_gambling'}); }
     save(); render();
@@ -808,7 +850,7 @@ function renderCanvas(){
       <h4>Pains (where you made costly choices)</h4><ul>${pains.map(k => `<li>😟 <span>${TOPICS[k].pain}<br><small>${st[k].bad} costly choices or wrong answers</small></span></li>`).join('') || '<li class="muted">Play a life to discover your pains.</li>'}</ul>
       <h4>Gains (what you're good at)</h4><ul>${gains.slice(0, 5).map(k => `<li>✨ <span>${TOPICS[k].gain}<br><small>${st[k].good} smart moves</small></span></li>`).join('') || '<li class="muted">—</li>'}</ul></div>
     <div class="vpcbox square">${T('vpc','Value map')}<h3>⬜ FinLife: value map</h3>
-      <h4>Products and services</h4><ul><li>🧬 A life simulator · 📖 a lesson + quiz every year · 🧾 real Lithuanian payslips · 📈 investing with real risk</li></ul>
+      <h4>Products and services</h4><ul><li>🧬 A life simulator · 📖 a lesson + quiz every year · 📄 contract checks before signing · 🧾 real Lithuanian payslips · 🎓 universities and job requirements · 📈 investing with real risk</li></ul>
       <h4>Pain relievers</h4><ul>${(pains.length ? pains : keys).map(k => `<li>${st[k] && st[k].good >= st[k].bad && st[k].bad ? '✅' : '⭕'} <span>${TOPICS[k].e} <b>${TOPICS[k].t}</b><br><small>${nSc(k)} life situations + ${nLe(k)} lessons with quizzes</small></span></li>`).join('')}</ul>
       <h4>Gain creators</h4><ul><li>🔥 Streak rewards · 🍀 lucky moments · 🏆 beat your last life · 📣 share your life story</li></ul></div>
   </div>`;
@@ -817,6 +859,7 @@ function bindCanvas(){}
 
 /* ---------- Lab ---------- */
 const CHANGELOG = [
+  {v:'v3.1', d:'9 Dec 2026', t:'Contract checks: before signing a job, rental, loan, gym or mortgage contract you must find 1–5 unfair clauses; missed ones cause consequences later and link back to the lesson that taught them. Named universities and employers with entry requirements that depend on your earlier decisions (exam score, discipline, credit history, tax problems, licence, experience, a working phone). More weight on the brief\'s basics: first job, first flat, rent and budgeting. Luck is now a % chance (1% base, 5% max). A yearly nudge shows each feature the player hasn\'t tried yet, with an Ignore button. Why: testers wanted to practise real contracts and feel that earlier choices matter.'},
   {v:'v3.0', d:'9 Dec 2026', t:'Renamed to FinLife. Added a yearly lesson + ABCD quiz (right answer unlocks better options, wrong locks the best one), 200+ situations with delayed consequences, scams, lucky moments, gambling, stocks/crypto/meme coins with rug pulls, a growing character with a wardrobe, discipline, and 5× streak rewards. Removed the start quiz: the canvas now learns your pains from your decisions. Why: testers said the start quiz was unnecessary, and they wanted more variety and harder choices.'},
   {v:'v2.0', d:'9 Dec 2026', t:'Remade as a life simulator: start at 18, make money decisions every year, die and start over.'},
   {v:'v1.0', d:'9 Dec 2026', t:'First version: 6 short life-moment lessons.'},
@@ -860,7 +903,7 @@ function renderLab(){
     ${weak.length ? weak.map(k => `<div class="kv"><span>${TOPICS[k].e} Improve "${TOPICS[k].t}"</span><b>🔧</b></div>`).join('') : '<small class="muted">No weak topics yet (needs ≥3 tests per topic).</small>'}
     <div class="kv"><span>Multiplayer: compare lives with classmates</span><b>💡</b></div><div class="kv"><span>Lithuanian language version</span><b>💡</b></div></div>
   <div class="card">${T('lab','Version history')}<h3>🕒 What we changed and why</h3>${CHANGELOG.map(c0 => `<div class="kv"><span><b>${c0.v}</b> · <small>${c0.d}</small><br><small>${c0.t}</small></span></div>`).join('')}</div>
-  <div class="card"><h3>📚 Content in FinLife</h3><div class="kv"><span>Life situations (incl. consequences)</span><b>${SC.length}</b></div><div class="kv"><span>Jobs</span><b>${JOBS.length}</b></div><div class="kv"><span>Yearly lessons with quizzes</span><b>${LESSONS.length}</b></div><div class="kv"><span>Investments</span><b>${Object.keys(ASSETS).length}</b></div><div class="kv"><span>Wardrobe items</span><b>${WARDROBE.length}</b></div></div>
+  <div class="card"><h3>📚 Content in FinLife</h3><div class="kv"><span>Life situations (incl. consequences)</span><b>${SC.length}</b></div><div class="kv"><span>Jobs</span><b>${JOBS.length}</b></div><div class="kv"><span>Yearly lessons with quizzes</span><b>${LESSONS.length}</b></div><div class="kv"><span>Contract types to check (job, rent, loan, gym, mortgage)</span><b>${Object.keys(CONTRACTS).length} · ${Object.values(CONTRACTS).reduce((a, c1) => a + c1.traps.length, 0)} kinds of mistakes</b></div><div class="kv"><span>Universities</span><b>${UNIS.length}</b></div><div class="kv"><span>Investments</span><b>${Object.keys(ASSETS).length}</b></div><div class="kv"><span>Wardrobe items</span><b>${WARDROBE.length}</b></div></div>
   <div class="row wrapr"><button class="btn ghost small" id="export">📋 Copy test results</button><button class="btn ghost small" id="reset">↺ Reset app</button></div>`;
 }
 function bindLab(){
@@ -893,3 +936,140 @@ function bindSegments(){
 $$('#tabs button').forEach(b => b.onclick = () => { view = b.dataset.v; if (modal && modal.type === 'sheet') modal = null; render(); window.scrollTo(0, 0); });
 render();
 if (S.life && S.life.alive && S.life.queue.length) nextModal();
+
+/* ================= universities ================= */
+function uniSheet(L){
+  const sc0 = admissionScore(L), adult = L.age >= 21 || !!L.job;
+  if (L.student) return `<div class="big">🎓 University</div><p>You study ${FIELDS[L.degreeField] || ''} at <b>${esc(L.uni)}</b> until age ${L.gradAge}.</p>`;
+  L._uniTried = L._uniTried || {};
+  return `<div class="big">🎓 Apply to university</div>
+    <p><small>${adult ? 'As an adult you study part-time and keep your job. ' : ''}Your admission score comes from your earlier decisions:</small></p>
+    <div class="card" style="margin:6px 0">${sc0.parts.map(p => `<div class="kv"><small>${p[0]}</small><b class="${p[1] < 0 ? 'neg' : ''}">${p[1] > 0 ? '+' : ''}${p[1]}</b></div>`).join('')}
+      <div class="kv"><span><b>Your score</b></span><b style="font-size:18px">${sc0.total}</b></div></div>
+    ${UNIS.map(u => { const t = sc0.total, tried = L._uniTried[u.id] === L.age;
+      const st = t >= u.min + 10 ? ['ok', `✅ State-funded place (free)`] : t >= u.min ? ['soft', `⚠️ Paid place: ${eur(u.fee * L.price)} a year`] : t >= u.min - 5 ? ['soft', `🎲 Borderline: ~35% chance of a paid place`] : ['no', `❌ Needs a score of ${u.min - 5}+`];
+      return `<div class="acct"><b>${u.e} ${u.n}</b> <small>· ${u.city} · ${u.years} years · entry score ${u.min}</small><br><small class="${st[0]}">${tried ? '📭 Rejected this year' : st[1]}</small>
+        <div class="row wrapr" style="margin-top:6px">${u.fields.map(f => `<button class="btn small ghost" data-uni="${u.id}:${f}" ${st[0] === 'no' || tried ? 'disabled' : ''}>${FIELDS[f]}</button>`).join('')}</div></div>`; }).join('')}
+    <small class="muted">Universities are invented, and entry rules are simplified. Raise your score: the prep course, volunteering, discipline, right quiz answers, work experience.</small>`;
+}
+function applyUni(L, id, field){
+  const u = UNIS.find(x => x.id === id), t = admissionScore(L).total;
+  if (t < u.min && !(t >= u.min - 5 && chance(0.35))){ L._uniTried[id] = L.age; say(L, '📭', `Rejected by ${u.n}`, `Score ${t}, needed ${u.min}.`, 'bad'); toast('Not accepted 😕'); save(); renderModal(); return; }
+  const fee = t >= u.min + 10 ? 0 : u.fee;
+  const adult = L.age >= 21 || !!L.job;
+  if (adult){ L.partStudy = {uni:u.n, field, until:L.age + u.years + 1}; L.uniFee = fee; L.disc = clamp(L.disc - 5); }
+  else { L.student = true; L.housing = 'dorm'; L.rent = 0; L.uni = u.n; L.degreeField = field; L.gradAge = L.age + u.years; L.uniFee = fee; }
+  say(L, '🎓', `Accepted: ${u.n}`, `${FIELDS[field]}${adult ? ' · part-time' : ' · moved into a dorm'} · ${fee ? `paid place, ${eur(fee * L.price)} a year` : 'state-funded place'}.`, 'big');
+  toast('Accepted! 🎉'); L.wantUni = null; modal = null; save(); nextModal();
+}
+
+/* ================= contracts: find the mistakes before you sign ================= */
+const pct = r => (r * 100).toFixed(1).replace('.0', '') + '%';
+function openContract(kind, ctx){
+  const L = S.life, def = CONTRACTS[kind], P = L.price;
+  const x = Object.assign({}, ctx);
+  if (kind === 'rent'){ x.rentT = eur(x.rent); x.dep3T = eur(x.rent * 3); }
+  if (kind === 'job'){ x.grossT = eur(x.gross); x.halfT = eur(x.gross * 0.6); x.bondT = eur(3000 * P); }
+  if (kind === 'loan'){ x.amtT = eur(x.amt); x.rateT = pct(x.rate || 0); x.aprT = pct((x.rate || 0) + 0.24); x.lender = pick(['Greitas Kreditas UAB','QuickCash LT','Lynx Finance']); }
+  if (kind === 'gym'){ x.feeT = eur(35 * P); }
+  if (kind === 'mortgage'){ x.amtT = eur(x.amt); x.insT = eur(600 * P); }
+  const subjects = def.ok.map(o => o[0]);
+  const traps = def.traps.filter(t => subjects.includes(t.k)).sort(() => Math.random() - 0.5);
+  const n = Math.min(traps.length, def.ok.length - 2, 1 + Math.floor(Math.random() * Math.random() * 5));
+  const chosen = traps.slice(0, Math.max(1, n));
+  const clauses = def.ok.map(([k, f]) => { const tr = chosen.find(t => t.k === k); return {text:tr ? tr.t(x) : f(x), trap:tr || null}; });
+  modal = {type:'contract', kind, ctx:x, clauses, flag:[], done:null};
+  render();
+}
+function contractHTML(L){
+  const m = modal, def = CONTRACTS[m.kind];
+  const canWalk = !m.ctx.pre && !(m.kind === 'loan' && L.cash + L.savings < m.ctx.amt) && m.kind !== 'mortgage';
+  if (!m.done) return `<div class="evhead">📄 Before you sign · ${def.e} ${def.t}</div>
+    <div class="big">Find the mistakes in this contract</div>
+    ${T('vpc','Pain reliever: "I\'m scared of a bad contract"','Practise reading a real-looking contract before the real one.')}
+    <p><small>This contract has <b>1 to 5</b> unfair or illegal clauses. Tap every clause you would not sign (🚩), then sign. Missed mistakes have consequences later; spotted ones get fixed.</small></p>
+    <div class="contract"><div class="chead">${def.t.toUpperCase()}<br><small>${esc(def.who(m.ctx))}</small></div>
+      ${m.clauses.map((c1, i) => `<button class="clause ${m.flag.includes(i) ? 'flag' : ''}" data-cl="${i}"><span class="num">${i + 1}.</span> ${esc(c1.text)}${m.flag.includes(i) ? ' <b>🚩</b>' : ''}</button>`).join('')}
+      <div class="sig">Signature: ____________</div></div>
+    <div class="row" style="margin-top:10px"><button class="btn grow" id="csign">✍️ Sign (${m.flag.length} flagged)</button>${canWalk ? '<button class="btn ghost small" id="cwalk">🚶 Walk away</button>' : ''}</div>
+    ${m.ctx.pre ? '<small class="muted">You already agreed to this deal, but spotted clauses can still be negotiated away.</small>' : ''}`;
+  const r = m.done;
+  return `<div class="evhead">📄 ${def.e} ${def.t} · signed</div>
+    <div class="big">${r.missed ? `You missed ${r.missed} of ${r.total} mistake${r.total > 1 ? 's' : ''}` : `✅ You found ${r.total > 1 ? 'all ' + r.total + ' mistakes' : 'the mistake'}!`}</div>
+    ${r.rows.map(x => `<div class="entry ${x.kind}"><span class="ic">${x.ic}</span><div class="grow"><b>${esc(x.title)}</b><span>${esc(x.text)}</span>${x.lesson ? `<small class="muted">📖 ${esc(x.lesson)}</small>` : ''}</div></div>`).join('')}
+    ${m.kind === 'job' && L.job ? payslipHTML(L, L.job.gross) : ''}
+    ${r.streakMsg ? `<p class="center"><b>${r.streakMsg}</b></p>` : ''}
+    <button class="btn" id="cok">Continue</button>`;
+}
+function bindContract(L){
+  $$('[data-cl]').forEach(b => b.onclick = () => { const i = +b.dataset.cl, f = modal.flag; f.includes(i) ? f.splice(f.indexOf(i), 1) : f.push(i); renderModal(); });
+  const w = $('#cwalk'); if (w) w.onclick = () => {
+    const m = modal;
+    if (m.kind === 'loan'){ const i = L.debts.findIndex(d => d.name === m.ctx.name); if (i >= 0) L.debts.splice(i, 1); takeMoney(L, m.ctx.amt); say(L, '🚶', 'Walked away from the loan', 'Paid with my own money instead.', 'good'); }
+    else if (m.kind === 'job' && m.ctx.first) L.future.push({age:L.age + 1, id:'firstjob'});
+    say(L, '🚶', `Didn't sign: ${CONTRACTS[m.kind].t.toLowerCase()}`, '', 'info');
+    modal = null; save(); nextModal();
+  };
+  const s0 = $('#csign'); if (s0) s0.onclick = () => signContract(L);
+  const ok = $('#cok'); if (ok) ok.onclick = () => { modal = null; save(); nextModal(); };
+}
+function signContract(L){
+  const m = modal, x = m.ctx, P = L.price;
+  /* the deal itself */
+  if (m.kind === 'job'){ L.job = {title:x.title, gross:x.gross, company:x.company}; L.unemployed = 0; if (L.pending === 'rehire') L.pending = null; say(L, '💼', `Signed: ${x.title} at ${x.company}`, `${eur(x.gross)} gross → ${eur(payslipL(L, x.gross).net)} net.`, 'good'); }
+  if (m.kind === 'rent' && !x.pre){ leaveLease(L); takeMoney(L, x.rent * 2); L.housing = x.type; L.rent = x.rent; L.flags.rentTrap = false; L.happy = clamp(L.happy + 5); say(L, '🏠', `Moved into a ${x.type === 'room' ? 'room' : '1-room flat'}`, `${eur(x.rent)}/month · rent + deposit paid`, 'info', -x.rent * 2); }
+  if (m.kind === 'gym'){ L.gym = true; L.flags.gymPrice = false; say(L, '🏋️', 'Joined a gym', '', 'info'); }
+  const rows = []; let missed = 0, found = 0, wrong = 0;
+  m.clauses.forEach((c1, i) => {
+    const fl = m.flag.includes(i);
+    const les = c1.trap && c1.trap.lesson, li = les !== undefined ? LESSON_BY_TITLE[les] : undefined;
+    const lt = les ? (L.lessonAge && L.lessonAge[li] !== undefined && L.lessonAge[li] < L.age ? `You learned this in the lesson "${les}" at age ${L.lessonAge[li]}.` : `Lesson: ${les}`) : '';
+    if (c1.trap && fl){ found++; rows.push({kind:'good', ic:'✅', title:`Spotted clause ${i + 1}: they had to fix it`, text:c1.trap.why, lesson:lt}); }
+    else if (c1.trap){ missed++; const fx = c1.trap.fx(L, x); rows.push({kind:'bad', ic:'❌', title:`Missed clause ${i + 1}: "${c1.text.slice(0, 70)}${c1.text.length > 70 ? '…' : ''}"`, text:`${c1.trap.why} Consequence: ${fx}`, lesson:lt}); }
+    else if (fl){ wrong++; rows.push({kind:'info', ic:'🤔', title:`Clause ${i + 1} was fine`, text:'This is a normal, fair clause.'}); }
+  });
+  const total = found + missed, good = missed === 0 && wrong <= 1;
+  const topic = {rent:'home', job:'work', loan:'credit', mortgage:'credit', gym:'spend'}[m.kind];
+  L.decisions.push({age:L.age, id:'contract_' + m.kind, title:`📄 ${CONTRACTS[m.kind].t}`, topic, choice:`Found ${found}/${total} mistakes`, good, why:missed ? `Missed ${missed} unfair clause(s): read every line before signing.` : 'Read every line before signing.'});
+  S.stats[topic] = S.stats[topic] || {good:0, bad:0}; S.stats[topic][good ? 'good' : 'bad']++;
+  const before = L.streak; streakHit(L, good);
+  if (good) L.iq = clamp(L.iq + 2 + found);
+  say(L, '📄', `Signed: ${CONTRACTS[m.kind].t}`, `Found ${found} of ${total} mistakes${missed ? `, missed ${missed}` : ''}.`, good ? 'good' : 'bad');
+  m.done = {rows, missed, total, streakMsg:good ? `🔥 Streak ${L.streak}${L.streak % 5 === 0 ? ': reward unlocked!' : ''}` : before ? '💧 Streak lost' : ''};
+  save(); render();
+}
+
+/* ================= yearly nudges: make sure every feature gets discovered ================= */
+const NUDGES = [
+  {k:'wardrobe', ic:'👕', sheet:'wardrobe', btn:'Open the wardrobe', cond:L => L.age >= 19, text:L => {
+    const sh = L.outfit.shirt;
+    if (sh !== 'tee_white'){ const w = WBY[sh]; L.owned = L.owned.filter(x => x !== sh); L.outfit.shirt = 'tee_white'; return [`Your ${w.n} wore out`, `After years of washing, your ${w.n}${w.brand ? ` (it cost ${eur(w.price * L.price)}!)` : ''} fell apart. Even expensive things wear out: that\'s depreciation.`]; }
+    return ['Your favourite T-shirt has a hole', `Time for new clothes? Branded clothes add a little luck (now: ${lpct(luckOf(L))} a year), but cost a lot.`]; }},
+  {k:'gamble', ic:'🎰', sheet:'fun', btn:'See Activities', cond:L => L.age >= 20 && !L.gambled, text:() => ['Casinos and betting apps are open to you now', 'From 20 you can gamble in FinLife. Try it, and watch what the house edge does to your money over time.']},
+  {k:'save', ic:'🏦', sheet:'money', tab:'save', btn:'Open Savings', cond:L => L.cash > 2 * monthlyCost(L) && L.savings < monthlyCost(L), text:L => ['Start an emergency fund', `You have ${eur(L.cash)} in cash but almost no savings. 3–6 months of costs in savings means the next broken phone doesn't become debt.`]},
+  {k:'invest', ic:'📈', sheet:'money', tab:'inv', btn:'Open Invest', cond:L => L.age >= 20 && !portValue(L) && L.cash + L.savings > 2500 * L.price, text:() => ['Your money could be working', 'Stocks, an index fund, bonds, crypto, meme coins… All can lose money. Which risk fits you?']},
+  {k:'pension', ic:'🧓', sheet:'money', tab:'pen', btn:'Open Pension', cond:L => L.job && !L.pillar, text:() => ['You are not saving for a pension', 'Join a 2nd-pillar fund: 3% of your gross plus a state top-up. Low fees matter over 40 years.']},
+  {k:'auto', ic:'🤖', sheet:'money', tab:'pen', btn:'Set up auto-invest', cond:L => L.job && !L.autoInvest && L.age >= 22, text:() => ['Make saving automatic', 'Auto-invest €100 every month: you don\'t need discipline for something that happens automatically.']},
+  {k:'pillar3', ic:'🧾', sheet:'money', tab:'pen', btn:'Open Pension', cond:L => L.job && !L.pillar3 && L.age >= 28, text:() => ['3rd-pillar pension: tax relief', 'Voluntary pension contributions can reduce your income tax. Worth a look.']},
+  {k:'debt', ic:'💳', sheet:'money', tab:'debt', btn:'See my debts', cond:L => L.debts.some(d => d.rate >= 0.15), text:() => ['Your debt is expensive', 'Paying off a 20%+ debt early is a guaranteed 20% return. Check your debts.']},
+  {k:'job', ic:'💼', sheet:'job', btn:'See job ads', cond:L => !L.job && !L.student && !L.retired, text:() => ['You have no job', 'Job ads show what each employer requires. Your earlier decisions decide what you can apply for.']},
+  {k:'raise', ic:'🤝', sheet:'job', btn:'Open Job', cond:L => L.job && L.exp >= 2 && (L.raiseYear || 0) < L.age - 2, text:() => ['When did you last ask for a raise?', 'With 2+ years of experience, asking for a raise is normal. Or check other job ads.']},
+  {k:'uni', ic:'🎓', sheet:'uni', btn:'See universities', cond:L => !L.degree && !L.student && !L.partStudy && L.age >= 19 && L.age <= 40, text:L => ['You could still get a degree', `Your admission score is ${admissionScore(L).total}. Some universities let you study part-time while working.`]},
+  {k:'home', ic:'🏠', sheet:'home', btn:'Look at rentals', cond:L => L.housing === 'parents' && L.age >= 21 && !L.student, text:L => ['Ready to move out?', `A room in ${L.city} costs about ${eur(CITIES[L.city] * 0.55 * L.price)} a month. Read the lease carefully before signing.`]},
+  {k:'gym', ic:'🏋️', sheet:'health', btn:'Open Health', cond:L => !L.gym && L.health < 75, text:L => [`Health ${Math.round(L.health)}: time to move?`, 'A gym, healthy food or free daily walks. Health affects how long you live.']},
+  {k:'disc', ic:'💪', sheet:'health', btn:'Open Health', cond:L => L.disc < 40, text:L => [`Discipline is low (${Math.round(L.disc)})`, 'Low discipline means you skip the gym you pay for. Small habits like walking, a holiday or therapy rebuild it.']},
+  {k:'doctor', ic:'🩺', sheet:'health', btn:'Open Health', cond:L => L.age >= 30 && (L.docYear || 0) < L.age - 3, text:() => ['A check-up is free', 'Your health insurance (PSD) covers doctor visits. Prevention is cheaper than treatment.']},
+  {k:'licence', ic:'🚗', sheet:'fun', btn:'Open Activities', cond:L => !L.flags.licence && L.age >= 19 && L.age <= 50, text:() => ['No driving licence yet', 'Some jobs (driver, courier) require one. The test can fail.']},
+  {k:'course', ic:'📚', sheet:'fun', btn:'Open Activities', cond:L => L.iq < 35, text:L => [`Money IQ ${Math.round(L.iq)}`, 'A personal-finance course raises Money IQ, which helps with raises and some job requirements.']},
+  {k:'holiday', ic:'🌴', sheet:'fun', btn:'Open Activities', cond:L => L.happy < 40, text:() => ['You look tired', 'Happiness is low. A holiday, a party or volunteering can help, but plan it in the budget.']},
+];
+function pickNudge(L){
+  L.nudged = L.nudged || {};
+  const ok = NUDGES.filter(n => n.cond(L) && (L.nudged[n.k] === undefined || L.age - L.nudged[n.k] >= 6));
+  if (!ok.length) return null;
+  const fresh = ok.filter(n => L.nudged[n.k] === undefined);
+  const n = pick(fresh.length ? fresh : ok);
+  L.nudged[n.k] = L.age;
+  const [t, text] = n.text(L);
+  return {k:n.k, ic:n.ic, sheet:n.sheet, tab:n.tab, btn:n.btn, t, text};
+}
